@@ -1,8 +1,8 @@
 import SwiftUI
 
 enum Theme {
-    static let bgTop = Color(hex: "3E43DA")
-    static let bgMid = Color(hex: "2A2A7A")
+    static let bgTop = Color(hex: "4A50E6")
+    static let bgMid = Color(hex: "2E2C8A")
     static let bgBottom = Color(hex: "121128")
 
     static let primaryText = Color.white

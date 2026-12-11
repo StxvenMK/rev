@@ -14,10 +14,10 @@ struct BackgroundGradient: View {
                 endPoint: .bottom
             )
             RadialGradient(
-                colors: [Color(hex: "5A5FF5").opacity(0.45), .clear],
-                center: UnitPoint(x: 0.5, y: 0.22),
+                colors: [Color(hex: "6A6FFF").opacity(0.50), .clear],
+                center: UnitPoint(x: 0.5, y: 0.17),
                 startRadius: 0,
-                endRadius: 280
+                endRadius: 300
             )
         }
         .ignoresSafeArea()
@@ -31,6 +31,12 @@ struct TopBar: View {
                 .fill(Theme.pill)
                 .frame(width: 44, height: 44)
                 .overlay(Text("SA").font(.system(size: 15, weight: .semibold)))
+                .overlay(alignment: .top) {
+                    Circle()
+                        .fill(Color(hex: "FF5449"))
+                        .frame(width: 9, height: 9)
+                        .offset(y: 5)
+                }
 
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
@@ -116,21 +122,27 @@ struct PromoCard: View {
     let subtitle: String
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(title)
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(.white)
-                Text(subtitle)
-                    .font(.system(size: 13))
-                    .foregroundStyle(Theme.secondaryText)
+        ZStack(alignment: .trailing) {
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(title)
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.white)
+                    Text(subtitle)
+                        .font(.system(size: 13))
+                        .foregroundStyle(Theme.secondaryText)
+                }
+                Spacer(minLength: 96)
             }
-            Spacer(minLength: 8)
+            .padding(16)
+
             CardArt()
-                .frame(width: 96, height: 84)
+                .frame(width: 128, height: 100)
+                .offset(x: 30)
         }
-        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(alignment: .topTrailing) {
             Image(systemName: "xmark")
                 .font(.system(size: 12, weight: .bold))
@@ -210,7 +222,7 @@ struct TransactionRow: View {
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.white)
                 Text(transaction.subtitle)
-                    .font(.system(size: 13))
+                    .font(.system(size: 12))
                     .foregroundStyle(Theme.secondaryText)
                     .lineLimit(1)
             }
@@ -291,7 +303,7 @@ struct TabBar: View {
                     .padding(.vertical, 8)
                     .background {
                         if selected == tab {
-                            Capsule().fill(Color.white.opacity(0.10))
+                            Capsule().fill(Color.white.opacity(0.14))
                         }
                     }
                 }

@@ -62,7 +62,7 @@ struct HomeView: View {
             .buttonStyle(.plain)
             .padding(.top, 8)
         }
-        .padding(.top, 22)
+        .padding(.top, 6)
     }
 }
 
