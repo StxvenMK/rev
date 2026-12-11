@@ -1,0 +1,50 @@
+name: build-ipa
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (unsigned, arm64)
+        run: |
+          xcodebuild \
+            -project RevolutClone.xcodeproj \
+            -scheme RevolutClone \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            -arch arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package .ipa
+        run: |
+          APP="build/Build/Products/Release-iphoneos/RevolutClone.app"
+          rm -rf Payload RevolutClone.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          codesign --force --deep --sign - Payload/RevolutClone.app || true
+          zip -qr RevolutClone.ipa Payload
+          ls -lh RevolutClone.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: RevolutClone-ipa
+          path: RevolutClone.ipa
