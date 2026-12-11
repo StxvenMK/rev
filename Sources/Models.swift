@@ -20,7 +20,7 @@ struct Transaction: Identifiable {
 
 enum MockData {
     // ===== THE FAKE MONEY — change this number to whatever you want =====
-    static let balance: Double = 711.74
+    static let balance: Double = 102988.50
 
     static let account = Account(
         name: "Personal",
