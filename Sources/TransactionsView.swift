@@ -117,15 +117,17 @@ struct FeedRow: View {
 }
 
 struct AbroadCard: View {
+    var dark: Bool = false
+
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Sending money abroad?")
                     .font(.aeonik(18, .black))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.foreground)
                 Text("Fast and low-fee international payments are available")
                     .font(.aeonik(14))
-                    .foregroundStyle(.white.opacity(0.72))
+                    .foregroundStyle(dark ? Theme.darkSecondary : .white.opacity(0.72))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 8)
@@ -133,27 +135,39 @@ struct AbroadCard: View {
                 Circle()
                     .fill(
                         RadialGradient(
-                            colors: [Color(hex: "3F6FB5"), Color(hex: "16233F")],
-                            center: .topLeading, startRadius: 2, endRadius: 80
+                            colors: [Color(hex: "4A7FC4"), Color(hex: "16233F")],
+                            center: .topLeading, startRadius: 2, endRadius: 90
                         )
                     )
-                    .frame(width: 96, height: 96)
+                    .frame(width: 110, height: 110)
                 Circle()
                     .stroke(Color(hex: "7FA8D9").opacity(0.5), lineWidth: 1)
-                    .frame(width: 96, height: 96)
+                    .frame(width: 110, height: 110)
             }
             .clipShape(Circle())
-            .offset(x: 20, y: -10)
+            .offset(x: 26, y: -6)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .panel(radius: 22)
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .modifier(AbroadBackground(dark: dark))
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(alignment: .topTrailing) {
             Image(systemName: "xmark")
                 .font(.system(size: 12, weight: .bold))
-                .foregroundStyle(.white.opacity(0.55))
+                .foregroundStyle(dark ? Theme.darkSecondary : .white.opacity(0.55))
                 .padding(12)
+        }
+    }
+}
+
+private struct AbroadBackground: ViewModifier {
+    let dark: Bool
+
+    func body(content: Content) -> some View {
+        if dark {
+            content.darkCardStyle()
+        } else {
+            content.panel(radius: 22)
         }
     }
 }

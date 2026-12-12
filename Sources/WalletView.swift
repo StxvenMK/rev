@@ -23,9 +23,6 @@ struct WalletCardItem: Identifiable {
 
 extension WalletCardItem {
     static let all: [WalletCardItem] = [
-        .init(name: "Disposable", subtitle: "Regenerates details after each use", style: .disposable, frozen: false),
-        .init(name: "Revolut Pay", subtitle: "A secure 1-click checkout", style: .revolutPay, frozen: false),
-        .init(name: "New main", subtitle: "••5933, 09/31", style: .blue, frozen: false),
         .init(name: "Physical", subtitle: "••8631, 08/27", style: .pink, frozen: false),
         .init(name: "YouTube Premium", subtitle: "••3804, 05/27", style: .slate, frozen: false),
         .init(name: "Real Debrid", subtitle: "••8599, 12/29", style: .lime, frozen: false),
@@ -135,8 +132,7 @@ struct WalletView: View {
                             WalletRow(item: item)
                         }
                     }
-                    .padding(.vertical, 6)
-                    .panel(radius: 26)
+                    .padding(.top, 6)
 
                     ATMCard()
 

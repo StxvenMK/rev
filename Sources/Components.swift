@@ -318,6 +318,7 @@ enum Tab: String, CaseIterable {
 
 struct TabBar: View {
     @Binding var selected: Tab
+    var dark: Bool = false
 
     var body: some View {
         HStack(spacing: 0) {
@@ -346,7 +347,7 @@ struct TabBar: View {
         .padding(6)
         .background(
             Capsule()
-                .fill(Theme.tabBar)
+                .fill(dark ? Theme.tabBarDark : Theme.tabBar)
                 .overlay(Capsule().stroke(Color.white.opacity(0.06), lineWidth: 1))
         )
     }

@@ -13,6 +13,13 @@ enum Theme {
     static let pill = Color.white.opacity(0.10)
 
     static let tabBar = Color(hex: "28283F").opacity(0.80)
+    static let tabBarDark = Color(hex: "1E1E21").opacity(0.92)
+
+    static let darkPage = Color(hex: "0A0A0B")
+    static let darkCard = Color(hex: "17171A")
+    static let darkCardRaised = Color(hex: "212124")
+    static let darkSecondary = Color(hex: "8C8C92")
+    static let darkStroke = Color.white.opacity(0.06)
 
     static let positive = Color(hex: "1AC097")
     static let negative = Color(hex: "FF5363")
@@ -91,5 +98,28 @@ struct CardBackground: ViewModifier {
 extension View {
     func cardStyle(cornerRadius: CGFloat = 20) -> some View {
         modifier(CardBackground(cornerRadius: cornerRadius))
+    }
+}
+
+struct DarkCardBackground: ViewModifier {
+    var cornerRadius: CGFloat = 24
+    var fill: Color = Theme.darkCard
+
+    func body(content: Content) -> some View {
+        content
+            .background(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(fill)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .stroke(Theme.darkStroke, lineWidth: 1)
+            )
+    }
+}
+
+extension View {
+    func darkCardStyle(cornerRadius: CGFloat = 24, fill: Color = Theme.darkCard) -> some View {
+        modifier(DarkCardBackground(cornerRadius: cornerRadius, fill: fill))
     }
 }

@@ -21,10 +21,19 @@ struct HomeView: View {
                         balanceSection
                         ActionRow()
                             .padding(.top, 18)
-                        PromoCard(
-                            title: "Refer a friend, earn £80",
-                            subtitle: "And £20 when they start saving. Until 3 January. T&Cs apply"
-                        )
+                        GeometryReader { geo in
+                            HStack(spacing: 12) {
+                                PromoCard(
+                                    title: "Refer a friend, earn £80",
+                                    subtitle: "And £20 when they start saving. Until 3 January. T&Cs apply"
+                                )
+                                .frame(width: geo.size.width - 48)
+                                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                    .fill(Theme.card)
+                                    .frame(width: 60)
+                            }
+                        }
+                        .frame(height: 118)
                         PageDots(count: 4, active: 0)
                         TransactionCard(transactions: transactions) {
                             overlay = .transactions

@@ -13,11 +13,98 @@ struct RootView: View {
             case .revPoints: RevPointsView()
             }
 
-            TabBar(selected: $tab)
+            TabBar(selected: $tab, dark: tab == .invest || tab == .payments || tab == .crypto)
                 .padding(.horizontal, 16)
                 .padding(.bottom, 4)
         }
         .preferredColorScheme(.dark)
+    }
+}
+
+struct DarkScaffold<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            Theme.darkPage.ignoresSafeArea()
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 20) {
+                    content
+                    Color.clear.frame(height: 104)
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+            }
+        }
+    }
+}
+
+struct DarkTopBar: View {
+    var trailing: [String] = []
+    var onProfile: () -> Void = {}
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Button(action: onProfile) {
+                Circle()
+                    .fill(Theme.pill)
+                    .frame(width: 40, height: 40)
+                    .overlay(Text("SA").font(.aeonik(14, .bold)))
+                    .overlay(alignment: .topTrailing) {
+                        Circle()
+                            .fill(Color(hex: "FF5449"))
+                            .frame(width: 9, height: 9)
+                            .offset(x: 1, y: 1)
+                    }
+            }
+            .buttonStyle(.plain)
+
+            HStack(spacing: 8) {
+                AssetIcon(name: "icn_24_search", size: 18)
+                    .foregroundStyle(Theme.darkSecondary)
+                Text("Search")
+                    .font(.aeonik(15))
+                    .foregroundStyle(Theme.darkSecondary)
+                Spacer()
+            }
+            .padding(.horizontal, 14)
+            .frame(height: 40)
+            .background(Capsule().fill(Color(hex: "1C1C1F")))
+            .overlay(Capsule().stroke(Color.white.opacity(0.05), lineWidth: 1))
+
+            ForEach(trailing, id: \.self) { symbol in
+                Circle().fill(Theme.pill).frame(width: 40, height: 40)
+                    .overlay {
+                        if symbol.hasPrefix("icn_") {
+                            AssetIcon(name: symbol, size: 19)
+                        } else {
+                            Image(systemName: symbol)
+                                .font(.system(size: 16, weight: .semibold))
+                        }
+                    }
+                    .foregroundStyle(.white)
+            }
+        }
+        .foregroundStyle(.white)
+        .padding(.bottom, 4)
+    }
+}
+
+struct DarkSectionHeader: View {
+    let text: String
+    var chevron: Bool = true
+
+    var body: some View {
+        HStack(spacing: 5) {
+            Text(text)
+                .font(.aeonik(16, .bold))
+                .foregroundStyle(Theme.darkSecondary)
+            if chevron {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Theme.darkSecondary)
+            }
+        }
     }
 }
 
@@ -72,105 +159,188 @@ struct SectionLabel: View {
     }
 }
 
-private struct InvestHolding: Identifiable {
-    let id = UUID()
+private struct InvestHolding {
     let ticker: String
     let name: String
     let value: String
     let change: String
     let positive: Bool
     let color: Color
+    let logo: String
 }
 
 struct InvestView: View {
     @State private var selected: AssetDetail?
+    @State private var moverTab = 0
 
-    private let holdings: [InvestHolding] = [
-        .init(ticker: "VUSA", name: "Vanguard S&P 500", value: "£412.08", change: "+1.2%", positive: true, color: Color(hex: "2C6E49")),
-        .init(ticker: "AAPL", name: "Apple", value: "£286.44", change: "+0.8%", positive: true, color: Color(hex: "4A4A52")),
-        .init(ticker: "TSLA", name: "Tesla", value: "£198.12", change: "−2.1%", positive: false, color: Color(hex: "8E2F3A")),
-        .init(ticker: "IWDG", name: "iShares Global", value: "£164.70", change: "+0.3%", positive: true, color: Color(hex: "2F4A7A")),
-        .init(ticker: "BTC", name: "Bitcoin", value: "£142.98", change: "+3.6%", positive: true, color: Color(hex: "8A6420"))
+    private let recommended: [InvestHolding] = [
+        .init(ticker: "MSFT", name: "Microsoft", value: "$534.41", change: "1.01%", positive: true, color: Color(hex: "1B4F8A"), logo: "microsoft"),
+        .init(ticker: "NVDA", name: "NVIDIA", value: "$217.37", change: "1.51%", positive: true, color: Color(hex: "0B0B0B"), logo: "eye")
+    ]
+
+    private let hotStocks: [InvestHolding] = [
+        .init(ticker: "AAPL", name: "Apple", value: "$246.10", change: "2.31%", positive: true, color: Color(hex: "4A4A52"), logo: "apple.logo"),
+        .init(ticker: "TSLA", name: "Tesla", value: "$421.88", change: "1.12%", positive: true, color: Color(hex: "8E2F3A"), logo: "t"),
+        .init(ticker: "AMZN", name: "Amazon", value: "$228.04", change: "0.84%", positive: true, color: Color(hex: "2C2C2E"), logo: "a")
     ]
 
     var body: some View {
-        ScreenScaffold {
-            HStack {
-                Text("SA")
-                    .font(.aeonik(15, .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 40, height: 40)
-                    .background(Circle().fill(Color.white.opacity(0.16)))
-                Spacer()
-                HStack(spacing: 10) {
-                    CircleIconButton(symbol: "icn_24_bell")
-                    CircleIconButton(symbol: "icn_24_more_ios")
-                }
-            }
+        DarkScaffold {
+            DarkTopBar(trailing: ["icn_24_bar_chart", "icn_24_globe"])
 
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Portfolio value")
-                    .font(.aeonik(14))
-                    .foregroundStyle(.white.opacity(0.6))
-                Text("£1,204.32")
-                    .font(.aeonik(30, .black))
-                    .foregroundStyle(.white)
-                HStack(spacing: 5) {
-                    Image(systemName: "arrowtriangle.up.fill").font(.system(size: 9))
-                    Text("£42.18 (3.6%) today")
-                        .font(.aeonik(14, .bold))
-                }
-                .foregroundStyle(Color(hex: "1AC097"))
-            }
-            .padding(.top, 6)
-
-            Sparkline(values: [0.20, 0.26, 0.22, 0.34, 0.30, 0.44, 0.40, 0.52, 0.48, 0.62, 0.70, 0.66, 0.82, 0.94])
-                .frame(height: 96)
-
-            HStack(spacing: 8) {
-                ForEach(["Stocks", "Crypto", "Commodities", "ETFs"], id: \.self) { chip in
-                    Text(chip)
-                        .font(.aeonik(14, .bold))
-                        .foregroundStyle(chip == "Stocks" ? .black : .white)
-                        .padding(.horizontal, 14)
-                        .frame(height: 34)
-                        .background(Capsule().fill(chip == "Stocks" ? Color.white : Color.white.opacity(0.10)))
-                }
-            }
-
-            SectionLabel(text: "Your investments")
-
-            VStack(spacing: 0) {
-                ForEach(Array(holdings.enumerated()), id: \.element.id) { index, item in
-                    Button { selected = detail(for: item) } label: {
-                        HoldingRow(item: item)
-                    }
-                    .buttonStyle(.plain)
-                    if index < holdings.count - 1 {
-                        Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1).padding(.leading, 64)
-                    }
-                }
-            }
-            .padding(.vertical, 4)
-            .cardStyle()
-
-            ZStack(alignment: .leading) {
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .fill(LinearGradient(colors: [Color(hex: "22406B"), Color(hex: "16243D")], startPoint: .topLeading, endPoint: .bottomTrailing))
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Learn as you invest")
-                        .font(.aeonik(18, .black))
-                    Text("Bite-sized lessons on the basics, in the app")
-                        .font(.aeonik(14))
-                        .foregroundStyle(.white.opacity(0.72))
-                }
-                .padding(18)
-            }
-            .frame(height: 104)
+            commoditiesBanner
+            recommendedCard
+            watchlistCard
+            productsCard
+            topMoversCard
         }
         .sheet(item: $selected) { asset in
             AssetDetailSheet(asset: asset) { selected = nil }
         }
+    }
+
+    private var commoditiesBanner: some View {
+        HStack(spacing: 14) {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(Theme.darkCardRaised)
+                .frame(width: 52, height: 52)
+                .overlay(
+                    Image(systemName: "square.stack.3d.up.fill")
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.9))
+                )
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Commodities")
+                    .font(.aeonik(17, .bold))
+                    .foregroundStyle(Theme.foreground)
+                Text("Trade Gold, Silver, and more. Not FCA regulated")
+                    .font(.aeonik(14))
+                    .foregroundStyle(Theme.darkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 4)
+            Image(systemName: "chevron.right")
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(Theme.darkSecondary)
+        }
+        .padding(14)
+        .darkCardStyle()
+    }
+
+    private var recommendedCard: some View {
+        VStack(spacing: 0) {
+            DarkSectionHeader(text: "Recommended buys")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.top, 16)
+                .padding(.bottom, 6)
+
+            ForEach(Array(recommended.enumerated()), id: \.offset) { index, item in
+                Button { selected = detail(for: item) } label: {
+                    RecommendedRow(item: item)
+                }
+                .buttonStyle(.plain)
+                if index < recommended.count - 1 {
+                    Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1).padding(.leading, 68)
+                }
+            }
+
+            Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1)
+            Text("See all")
+                .font(.aeonik(17, .bold))
+                .foregroundStyle(Theme.foreground)
+                .frame(maxWidth: .infinity)
+                .frame(height: 52)
+        }
+        .darkCardStyle()
+    }
+
+    private var watchlistCard: some View {
+        VStack(spacing: 0) {
+            DarkSectionHeader(text: "Watchlist")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.top, 16)
+                .padding(.bottom, 10)
+
+            HStack(spacing: 16) {
+                Circle()
+                    .fill(Theme.darkCardRaised)
+                    .frame(width: 44, height: 44)
+                    .overlay(
+                        Image(systemName: "plus")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundStyle(Theme.foreground)
+                    )
+                Text("Add to watchlist")
+                    .font(.aeonik(17, .bold))
+                    .foregroundStyle(Theme.foreground)
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 18)
+        }
+        .darkCardStyle()
+    }
+
+    private var productsCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            DarkSectionHeader(text: "Products")
+                .padding(.horizontal, 16)
+                .padding(.top, 16)
+
+            HStack(spacing: 12) {
+                productTile(icon: "chart.line.uptrend.xyaxis", label: "Stocks")
+                productTile(icon: "chart.pie.fill", label: "ETFs & ETPs")
+                productTile(icon: "square.stack.3d.up.fill", label: "Commodities")
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 16)
+        }
+        .darkCardStyle()
+    }
+
+    private func productTile(icon: String, label: String) -> some View {
+        VStack(spacing: 10) {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(Theme.darkCardRaised)
+                .frame(height: 92)
+                .overlay(
+                    Image(systemName: icon)
+                        .font(.system(size: 30, weight: .semibold))
+                        .foregroundStyle(.white)
+                )
+            Text(label)
+                .font(.aeonik(14, .bold))
+                .foregroundStyle(Theme.foreground)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var topMoversCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            DarkSectionHeader(text: "Today's top movers")
+                .padding(.horizontal, 16)
+                .padding(.top, 16)
+
+            DarkSegmented(labels: ["Top gainers", "Top losers"], selected: $moverTab)
+                .padding(.horizontal, 16)
+
+            VStack(spacing: 0) {
+                ForEach(Array(hotStocks.enumerated()), id: \.offset) { index, item in
+                    RecommendedRow(item: item)
+                    if index < hotStocks.count - 1 {
+                        Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1).padding(.leading, 68)
+                    }
+                }
+            }
+            .padding(.bottom, 6)
+        }
+        .darkCardStyle()
     }
 
     private func detail(for item: InvestHolding) -> AssetDetail {
@@ -181,163 +351,294 @@ struct InvestView: View {
             change: item.change,
             positive: item.positive,
             tint: item.color,
-            eyebrow: "Your position",
+            eyebrow: "Market price",
             series: [0.22, 0.30, 0.26, 0.36, 0.32, 0.46, 0.42, 0.50, 0.48, 0.64, 0.72, 0.68, 0.84, 0.92],
             stats: [
                 AssetStat(label: "Open", value: item.value),
-                AssetStat(label: "Day high", value: "£418.20"),
-                AssetStat(label: "Day low", value: "£402.61"),
-                AssetStat(label: "Volume", value: "2.4M"),
-                AssetStat(label: "Mkt cap", value: "£412.1B"),
+                AssetStat(label: "Day high", value: "$552.10"),
+                AssetStat(label: "Day low", value: "$528.62"),
+                AssetStat(label: "Volume", value: "24.1M"),
+                AssetStat(label: "Mkt cap", value: "$3.97T"),
                 AssetStat(label: "Holdings", value: "1.24 units")
             ]
         )
     }
 }
 
-private struct HoldingRow: View {
+private struct RecommendedRow: View {
     let item: InvestHolding
 
     var body: some View {
         HStack(spacing: 14) {
-            Text(item.ticker)
-                .font(.aeonik(10, .bold))
-                .foregroundStyle(.white.opacity(0.9))
-                .frame(width: 40, height: 40)
-                .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(item.color))
+            LogoBadge(logo: item.logo, ticker: item.ticker, color: item.color)
+                .frame(width: 38, height: 38)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
-                    .font(.aeonik(15, .bold))
-                    .foregroundStyle(.white)
-                Text(item.ticker)
-                    .font(.aeonik(13))
-                    .foregroundStyle(.white.opacity(0.55))
+                    .font(.aeonik(17, .bold))
+                    .foregroundStyle(Theme.foreground)
+                Text(item.ticker == "MSFT" || item.ticker == "NVDA"
+                     ? "\(item.change) expected return"
+                     : item.ticker)
+                    .font(.aeonik(14))
+                    .foregroundStyle(Theme.darkSecondary)
             }
 
             Spacer(minLength: 8)
 
             VStack(alignment: .trailing, spacing: 2) {
                 Text(item.value)
-                    .font(.aeonik(15, .bold))
-                    .foregroundStyle(.white)
-                Text(item.change)
-                    .font(.aeonik(13, .bold))
-                    .foregroundStyle(item.positive ? Color(hex: "1AC097") : Color(hex: "FF5363"))
+                    .font(.aeonik(17, .bold))
+                    .foregroundStyle(Theme.foreground)
+                HStack(spacing: 4) {
+                    Image(systemName: "arrowtriangle.up.fill")
+                        .font(.system(size: 8))
+                    Text(item.change)
+                }
+                .font(.aeonik(13, .bold))
+                .foregroundStyle(item.positive ? Theme.positive : Theme.negative)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 11)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
     }
 }
 
-private struct Coin: Identifiable {
-    let id = UUID()
-    let symbol: String
-    let name: String
+struct LogoBadge: View {
+    let logo: String
+    let ticker: String
+    let color: Color
+
+    var body: some View {
+        ZStack {
+            switch logo {
+            case "microsoft":
+                Circle().fill(Color(hex: "111111"))
+                VStack(spacing: 2) {
+                    HStack(spacing: 2) {
+                        Rectangle().fill(Color(hex: "F25022")).frame(width: 7, height: 7)
+                        Rectangle().fill(Color(hex: "7FBA00")).frame(width: 7, height: 7)
+                    }
+                    HStack(spacing: 2) {
+                        Rectangle().fill(Color(hex: "00A4EF")).frame(width: 7, height: 7)
+                        Rectangle().fill(Color(hex: "FFB900")).frame(width: 7, height: 7)
+                    }
+                }
+            case "eye":
+                Circle().fill(Color(hex: "0B0B0B"))
+                Circle().stroke(Color(hex: "76B900"), lineWidth: 1.5)
+                Image(systemName: "eye.fill")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(Color(hex: "76B900"))
+            case "apple.logo":
+                Circle().fill(color)
+                Image(systemName: "apple.logo")
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(.white)
+            default:
+                Circle().fill(color)
+                Text(String(ticker.prefix(1)))
+                    .font(.aeonik(15, .black))
+                    .foregroundStyle(.white)
+            }
+        }
+    }
+}
+
+struct DarkSegmented: View {
+    let labels: [String]
+    @Binding var selected: Int
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(labels.enumerated()), id: \.offset) { index, label in
+                Button {
+                    withAnimation(.easeInOut(duration: 0.15)) { selected = index }
+                } label: {
+                    Text(label)
+                        .font(.aeonik(15, .bold))
+                        .foregroundStyle(selected == index ? Theme.foreground : Theme.darkSecondary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 36)
+                        .background {
+                            if selected == index {
+                                Capsule().fill(Color.white.opacity(0.16))
+                            }
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(3)
+        .background(Capsule().fill(Color.white.opacity(0.07)))
+    }
+}
+
+private struct CryptoMover {
+    let ticker: String
     let change: String
     let positive: Bool
     let color: Color
+    var light: Bool = false
 }
 
 struct CryptoView: View {
     @State private var selected: AssetDetail?
+    @State private var moverTab = 0
 
-    private let movers: [Coin] = [
-        .init(symbol: "SOL", name: "Solana", change: "+8.2%", positive: true, color: Color(hex: "6B4BD6")),
-        .init(symbol: "XRP", name: "XRP", change: "−3.1%", positive: false, color: Color(hex: "3A3A44")),
-        .init(symbol: "DOGE", name: "Dogecoin", change: "+12.4%", positive: true, color: Color(hex: "8A7420")),
-        .init(symbol: "ADA", name: "Cardano", change: "+1.9%", positive: true, color: Color(hex: "2C5C8A")),
-        .init(symbol: "AVAX", name: "Avalanche", change: "−0.6%", positive: false, color: Color(hex: "8E2F3A"))
+    private let movers: [CryptoMover] = [
+        .init(ticker: "PONKE", change: "64.02%", positive: true, color: Color(hex: "E8A33D")),
+        .init(ticker: "CAP", change: "27.61%", positive: true, color: Color(hex: "C9E647")),
+        .init(ticker: "BABY", change: "18.54%", positive: true, color: Color(hex: "E7EAD9"), light: true),
+        .init(ticker: "MYX", change: "17.80%", positive: true, color: Color(hex: "EFEFEF"), light: true),
+        .init(ticker: "ZKC", change: "16.68%", positive: true, color: Color(hex: "F2F2ED"), light: true),
+        .init(ticker: "COMP", change: "12.99%", positive: true, color: Color(hex: "E9F4EC"), light: true),
+        .init(ticker: "SENT", change: "10.77%", positive: true, color: Color(hex: "F5DCE1"), light: true),
+        .init(ticker: "L3", change: "9.73%", positive: true, color: Color(hex: "101010"))
     ]
 
     var body: some View {
-        ScreenScaffold {
-            HStack {
-                Text("Crypto")
-                    .font(.aeonik(26, .black))
-                    .foregroundStyle(.white)
-                Spacer()
-                HStack(spacing: 10) {
-                    CircleIconButton(symbol: "icn_24_search")
-                    CircleIconButton(symbol: "icn_24_plus")
-                }
-            }
+        DarkScaffold {
+            DarkTopBar(trailing: ["icn_24_bar_chart", "icn_24_credit_card"])
 
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Your crypto")
-                    .font(.aeonik(14))
-                    .foregroundStyle(.white.opacity(0.6))
-                Text("£312.44")
-                    .font(.aeonik(26, .black))
-                    .foregroundStyle(.white)
-                Text("+£9.62 (3.2%) today")
-                    .font(.aeonik(14, .bold))
-                    .foregroundStyle(Color(hex: "1AC097"))
-            }
-            .padding(.top, 2)
+            riskCard
 
             HStack(spacing: 12) {
                 Button { selected = btc } label: {
-                    CoinCard(symbol: "₿", name: "Bitcoin", price: "£8,432.10", change: "+2.4%", positive: true, tint: Color(hex: "C98A2E"), values: [0.2, 0.3, 0.26, 0.4, 0.36, 0.52, 0.6, 0.58, 0.74, 0.86])
+                    CryptoAssetCard(ticker: "BTC", price: "£36,173", change: "0.42%", positive: false,
+                                    tint: Color(hex: "F7931A"), series: [0.42, 0.66, 0.40, 0.58, 0.48, 0.62, 0.36, 0.55, 0.50, 0.44, 0.60, 0.52, 0.46])
                 }
                 .buttonStyle(.plain)
                 Button { selected = eth } label: {
-                    CoinCard(symbol: "Ξ", name: "Ethereum", price: "£2,210.55", change: "−1.2%", positive: false, tint: Color(hex: "6A6ACF"), values: [0.8, 0.72, 0.76, 0.64, 0.68, 0.54, 0.46, 0.5, 0.4, 0.34])
+                    CryptoAssetCard(ticker: "ETH", price: "£1,117.87", change: "0.33%", positive: false,
+                                    tint: Color(hex: "627EEA"), series: [0.40, 0.64, 0.62, 0.45, 0.60, 0.52, 0.68, 0.44, 0.58, 0.36, 0.50, 0.54, 0.48])
                 }
                 .buttonStyle(.plain)
             }
 
-            SectionLabel(text: "Top movers")
-
-            VStack(spacing: 0) {
-                ForEach(Array(movers.enumerated()), id: \.element.id) { index, coin in
-                    Button { selected = detail(for: coin) } label: {
-                        HStack(spacing: 14) {
-                            Text(coin.symbol.prefix(1))
-                                .font(.aeonik(15, .black))
-                                .foregroundStyle(.white)
-                                .frame(width: 40, height: 40)
-                                .background(Circle().fill(coin.color))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(coin.name).font(.aeonik(15, .bold)).foregroundStyle(.white)
-                                Text(coin.symbol).font(.aeonik(13)).foregroundStyle(.white.opacity(0.55))
-                            }
-                            Spacer()
-                            Text(coin.change)
-                                .font(.aeonik(14, .bold))
-                                .foregroundStyle(coin.positive ? Color(hex: "1AC097") : Color(hex: "FF5363"))
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 11)
-                    }
-                    .buttonStyle(.plain)
-                    if index < movers.count - 1 {
-                        Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1).padding(.leading, 68)
-                    }
-                }
-            }
-            .padding(.vertical, 4)
-            .cardStyle()
+            topMoversCard
+            featuresCard
         }
         .sheet(item: $selected) { asset in
             AssetDetailSheet(asset: asset) { selected = nil }
         }
     }
 
+    private var riskCard: some View {
+        VStack(spacing: 0) {
+            VStack(spacing: 2) {
+                Text("Don't invest unless you're prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.")
+                    .font(.aeonik(15))
+                    .foregroundStyle(Theme.foreground)
+                    .multilineTextAlignment(.center)
+                Text("Take 2 mins to learn more")
+                    .font(.aeonik(15))
+                    .foregroundStyle(Theme.foreground)
+                    .underline()
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 14)
+            .padding(.top, 18)
+            .padding(.bottom, 16)
+
+            Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1)
+            Text("See all")
+                .font(.aeonik(17, .bold))
+                .foregroundStyle(Theme.foreground)
+                .frame(maxWidth: .infinity)
+                .frame(height: 52)
+        }
+        .darkCardStyle()
+    }
+
+    private var topMoversCard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            DarkSectionHeader(text: "Top movers")
+                .padding(.horizontal, 16)
+                .padding(.top, 16)
+
+            DarkSegmented(labels: ["Top gainers", "Top losers"], selected: $moverTab)
+                .padding(.horizontal, 16)
+
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 20) {
+                ForEach(Array(movers.enumerated()), id: \.offset) { _, mover in
+                    Button { selected = detail(for: mover) } label: {
+                        VStack(spacing: 7) {
+                            Circle()
+                                .fill(mover.color)
+                                .frame(width: 52, height: 52)
+                                .overlay(
+                                    Text(String(mover.ticker.prefix(1)))
+                                        .font(.aeonik(19, .black))
+                                        .foregroundStyle(mover.light ? .black : .white)
+                                )
+                            Text(mover.ticker)
+                                .font(.aeonik(13, .bold))
+                                .foregroundStyle(Theme.foreground)
+                            HStack(spacing: 3) {
+                                Image(systemName: "arrowtriangle.up.fill").font(.system(size: 7))
+                                Text(mover.change)
+                            }
+                            .font(.aeonik(12, .bold))
+                            .foregroundStyle(mover.positive ? Theme.positive : Theme.negative)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 18)
+        }
+        .darkCardStyle()
+    }
+
+    private var featuresCard: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            DarkSectionHeader(text: "Features", chevron: false)
+                .padding(.horizontal, 16)
+                .padding(.top, 16)
+                .padding(.bottom, 8)
+
+            featureRow(icon: "arrow.left.arrow.right", title: "Exchange")
+            featureRow(icon: "calendar.badge.clock", title: "Recurring buys")
+            featureRow(icon: "graduationcap.fill", title: "Learn about crypto")
+        }
+        .padding(.bottom, 10)
+        .darkCardStyle()
+    }
+
+    private func featureRow(icon: String, title: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .background(Circle().fill(Theme.darkCardRaised))
+            Text(title)
+                .font(.aeonik(17, .bold))
+                .foregroundStyle(Theme.foreground)
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Theme.darkSecondary)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+    }
+
     private var btc: AssetDetail {
         AssetDetail(
             symbol: "BTC",
             name: "Bitcoin",
-            price: "£8,432.10",
-            change: "+2.4%",
-            positive: true,
-            tint: Color(hex: "C98A2E"),
+            price: "£36,173",
+            change: "0.42%",
+            positive: false,
+            tint: Color(hex: "F7931A"),
             eyebrow: "Market price",
-            series: [0.2, 0.3, 0.26, 0.4, 0.36, 0.52, 0.6, 0.58, 0.74, 0.86],
+            series: [0.42, 0.66, 0.40, 0.58, 0.48, 0.62, 0.36, 0.55, 0.50, 0.44, 0.60, 0.52, 0.46],
             stats: [
-                AssetStat(label: "24h high", value: "£8,510.40"),
-                AssetStat(label: "24h low", value: "£8,204.11"),
+                AssetStat(label: "24h high", value: "£36,510.40"),
+                AssetStat(label: "24h low", value: "£35,204.11"),
                 AssetStat(label: "Volume", value: "£18.4B"),
                 AssetStat(label: "Mkt cap", value: "£1.62T"),
                 AssetStat(label: "Holdings", value: "0.0032 BTC"),
@@ -350,15 +651,15 @@ struct CryptoView: View {
         AssetDetail(
             symbol: "ETH",
             name: "Ethereum",
-            price: "£2,210.55",
-            change: "−1.2%",
+            price: "£1,117.87",
+            change: "0.33%",
             positive: false,
-            tint: Color(hex: "6A6ACF"),
+            tint: Color(hex: "627EEA"),
             eyebrow: "Market price",
-            series: [0.8, 0.72, 0.76, 0.64, 0.68, 0.54, 0.46, 0.5, 0.4, 0.34],
+            series: [0.40, 0.64, 0.62, 0.45, 0.60, 0.52, 0.68, 0.44, 0.58, 0.36, 0.50, 0.54, 0.48],
             stats: [
-                AssetStat(label: "24h high", value: "£2,248.90"),
-                AssetStat(label: "24h low", value: "£2,182.04"),
+                AssetStat(label: "24h high", value: "£1,148.90"),
+                AssetStat(label: "24h low", value: "£1,082.04"),
                 AssetStat(label: "Volume", value: "£9.1B"),
                 AssetStat(label: "Mkt cap", value: "£265.7B"),
                 AssetStat(label: "Holdings", value: "0.0075 ETH"),
@@ -367,14 +668,14 @@ struct CryptoView: View {
         )
     }
 
-    private func detail(for coin: Coin) -> AssetDetail {
+    private func detail(for mover: CryptoMover) -> AssetDetail {
         AssetDetail(
-            symbol: coin.symbol,
-            name: coin.name,
+            symbol: mover.ticker,
+            name: mover.ticker,
             price: "£24.18",
-            change: coin.change,
-            positive: coin.positive,
-            tint: coin.color,
+            change: mover.change,
+            positive: mover.positive,
+            tint: mover.color,
             eyebrow: "Market price",
             series: [0.3, 0.36, 0.3, 0.44, 0.4, 0.5, 0.46, 0.6, 0.56, 0.7],
             stats: [
@@ -389,121 +690,160 @@ struct CryptoView: View {
     }
 }
 
-private struct CoinCard: View {
-    let symbol: String
-    let name: String
+private struct CryptoAssetCard: View {
+    let ticker: String
     let price: String
     let change: String
     let positive: Bool
     let tint: Color
-    let values: [CGFloat]
+    let series: [CGFloat]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                Text(symbol)
-                    .font(.aeonik(16, .black))
-                    .foregroundStyle(.white)
-                    .frame(width: 30, height: 30)
-                    .background(Circle().fill(tint))
-                Text(name).font(.aeonik(14, .bold)).foregroundStyle(.white)
-                Spacer(minLength: 0)
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Text(ticker)
+                    .font(.aeonik(15))
+                    .foregroundStyle(Theme.darkSecondary)
+                Spacer()
+                Circle()
+                    .fill(tint)
+                    .frame(width: 26, height: 26)
+                    .overlay(
+                        Text(String(ticker.prefix(1)))
+                            .font(.aeonik(13, .black))
+                            .foregroundStyle(.white)
+                    )
             }
             Text(price)
-                .font(.aeonik(19, .black))
-                .foregroundStyle(.white)
-            Text(change)
-                .font(.aeonik(13, .bold))
-                .foregroundStyle(positive ? Color(hex: "1AC097") : Color(hex: "FF5363"))
-            Sparkline(values: values, showMarker: false)
-                .frame(height: 44)
-                .padding(.top, 2)
+                .font(.aeonik(23, .black))
+                .foregroundStyle(Theme.foreground)
+            HStack(spacing: 4) {
+                Image(systemName: "arrowtriangle.down.fill")
+                    .font(.system(size: 9))
+                Text(change)
+            }
+            .font(.aeonik(14, .bold))
+            .foregroundStyle(positive ? Theme.positive : Theme.negative)
+
+            AreaSparkline(values: series, tint: positive ? Theme.positive : Color(hex: "FF5C77"))
+                .frame(height: 82)
+                .padding(.top, 6)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
+        .darkCardStyle(cornerRadius: 22)
+    }
+}
+
+struct AreaSparkline: View {
+    let values: [CGFloat]
+    let tint: Color
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            let pts = values.indices.map { i in
+                CGPoint(x: w * CGFloat(i) / CGFloat(max(values.count - 1, 1)),
+                        y: h * (1 - values[i]))
+            }
+
+            ZStack {
+                Path { p in
+                    guard let first = pts.first else { return }
+                    p.move(to: CGPoint(x: first.x, y: h))
+                    p.addLine(to: first)
+                    for pt in pts.dropFirst() { p.addLine(to: pt) }
+                    p.addLine(to: CGPoint(x: w, y: h))
+                    p.closeSubpath()
+                }
+                .fill(
+                    LinearGradient(colors: [tint.opacity(0.34), tint.opacity(0.0)],
+                                   startPoint: .top, endPoint: .bottom)
+                )
+
+                Path { p in
+                    guard let first = pts.first else { return }
+                    p.move(to: first)
+                    for pt in pts.dropFirst() { p.addLine(to: pt) }
+                }
+                .stroke(tint, style: StrokeStyle(lineWidth: 1.8, lineJoin: .round))
+
+                Path { p in
+                    p.move(to: CGPoint(x: 0, y: h * 0.34))
+                    p.addLine(to: CGPoint(x: w, y: h * 0.34))
+                }
+                .stroke(Theme.darkSecondary.opacity(0.55),
+                        style: StrokeStyle(lineWidth: 1, dash: [1, 4]))
+            }
+        }
     }
 }
 
 struct PaymentsView: View {
-    private let payees = ["SA", "EH", "CK", "ML", "AA"]
-
     var body: some View {
-        ScreenScaffold {
-            HStack {
-                Text("Payments")
-                    .font(.aeonik(26, .black))
-                    .foregroundStyle(.white)
-                Spacer()
-                HStack(spacing: 10) {
-                    CircleIconButton(symbol: "icn_24_scan_qr")
-                    CircleIconButton(symbol: "icn_24_search")
+        DarkScaffold {
+            paymentsTopBar
+
+            GeometryReader { geo in
+                HStack(spacing: 12) {
+                    AbroadCard(dark: true)
+                        .frame(width: geo.size.width - 84)
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .fill(Theme.darkCard)
+                        .frame(width: 64)
                 }
             }
+            .frame(height: 132)
 
-            HStack(spacing: 0) {
-                PaymentAction(symbol: "icn_24_arrow_send", label: "Send")
-                PaymentAction(symbol: "icn_24_arrow_request", label: "Request")
-                PaymentAction(symbol: "icn_24_arrow_split", label: "Split")
-                PaymentAction(symbol: "icn_24_bank", label: "Bank")
-            }
-            .padding(.vertical, 16)
-            .cardStyle()
-
-            SectionLabel(text: "Payees")
-
-            HStack(spacing: 18) {
-                ForEach(payees, id: \.self) { p in
-                    VStack(spacing: 6) {
-                        Text(p)
-                            .font(.aeonik(16, .bold))
-                            .foregroundStyle(.white.opacity(0.9))
-                            .frame(width: 52, height: 52)
-                            .background(Circle().fill(Color.white.opacity(0.10)))
-                        Text(p == "SA" ? "You" : p)
-                            .font(.aeonik(12))
-                            .foregroundStyle(.white.opacity(0.6))
-                    }
-                }
-            }
-
-            SectionLabel(text: "Recent")
+            PageDots(count: 2, active: 0)
+                .frame(maxWidth: .infinity)
 
             VStack(spacing: 0) {
-                ForEach(Array(FeedItem.all.prefix(5).enumerated()), id: \.element.id) { index, item in
+                ForEach(Array(FeedItem.all.enumerated()), id: \.element.id) { index, item in
                     FeedRow(item: item)
-                    if index < 4 {
-                        Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1).padding(.leading, 84)
+                    if index < FeedItem.all.count - 1 {
+                        Rectangle().fill(Color.white.opacity(0.04)).frame(height: 1).padding(.leading, 84)
                     }
                 }
             }
-            .padding(.vertical, 4)
-            .cardStyle(cornerRadius: 22)
+            .padding(.vertical, 6)
+            .darkCardStyle()
         }
     }
-}
 
-private struct PaymentAction: View {
-    let symbol: String
-    let label: String
+    private var paymentsTopBar: some View {
+        HStack(spacing: 10) {
+            Circle().fill(Theme.pill).frame(width: 40, height: 40)
+                .overlay(
+                    Image(systemName: "camera")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.white)
+                )
 
-    var body: some View {
-        VStack(spacing: 8) {
-            Group {
-                if symbol.hasPrefix("icn_") {
-                    AssetIcon(name: symbol, size: 22)
-                } else {
-                    Image(systemName: symbol).font(.system(size: 19, weight: .semibold))
-                }
+            HStack(spacing: 8) {
+                AssetIcon(name: "icn_24_search", size: 18)
+                    .foregroundStyle(Theme.darkSecondary)
+                Text("Search")
+                    .font(.aeonik(15))
+                    .foregroundStyle(Theme.darkSecondary)
+                Spacer()
             }
-            .foregroundStyle(.white)
-            .frame(width: 52, height: 52)
-            .background(Circle().fill(Color.white.opacity(0.10)))
-            Text(label)
-                .font(.aeonik(13, .medium))
-                .foregroundStyle(.white.opacity(0.8))
+            .padding(.horizontal, 14)
+            .frame(height: 40)
+            .background(Capsule().fill(Color(hex: "1C1C1F")))
+            .overlay(Capsule().stroke(Color.white.opacity(0.05), lineWidth: 1))
+
+            ForEach(["calendar", "plus"], id: \.self) { symbol in
+                Circle().fill(Theme.pill).frame(width: 40, height: 40)
+                    .overlay(
+                        Image(systemName: symbol)
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(.white)
+                    )
+            }
         }
-        .frame(maxWidth: .infinity)
+        .padding(.bottom, 4)
     }
 }
 
