@@ -23,59 +23,56 @@ struct ProfileView: View {
 
     var body: some View {
         ZStack {
-            SheetBackground()
+            Theme.darkPage.ignoresSafeArea()
 
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
-                    SheetCloseButton(action: onClose)
+                VStack(alignment: .leading, spacing: 0) {
+                    header
 
-                    HStack(spacing: 16) {
+                    VStack(spacing: 14) {
                         Text("SA")
-                            .font(.aeonik(24, .black))
-                            .foregroundStyle(.white)
-                            .frame(width: 76, height: 76)
-                            .background(Circle().fill(Color.white.opacity(0.14)))
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text("Steven Aluko")
-                                .font(.aeonik(24, .black))
-                                .foregroundStyle(.white)
-                            Text("Personal · @steven")
-                                .font(.aeonik(14))
-                                .foregroundStyle(.white.opacity(0.6))
+                            .font(.aeonik(34, .black))
+                            .foregroundStyle(Theme.foreground)
+                            .frame(width: 100, height: 100)
+                            .background(Circle().fill(Color.white.opacity(0.10)))
+                            .overlay(Circle().stroke(Color.white.opacity(0.10), lineWidth: 1))
+
+                        Text("Steven Aluko")
+                            .font(.aeonik(30, .black))
+                            .foregroundStyle(Theme.foreground)
+
+                        HStack(spacing: 10) {
+                            handlePill(icon: "qrcode", text: "@stevenw6i7")
+                            handlePill(icon: "simcard.fill", text: "eSIM")
                         }
                     }
-                    .padding(.top, 4)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 18)
+                    .padding(.bottom, 26)
 
-                    VStack(spacing: 0) {
-                        ProfileRow(symbol: "person.crop.circle", title: "Personal details")
-                        divider
-                        ProfileRow(symbol: "doc.text", title: "Account & documents")
-                        divider
-                        ProfileRow(symbol: "lock.shield", title: "Security & privacy")
-                        divider
-                        Button { showIcons = true } label: {
-                            ProfileRow(symbol: "app.dashed", title: "App icon", chevron: true, current: currentLabel)
-                        }
-                        .buttonStyle(.plain)
-                        divider
-                        ProfileRow(symbol: "questionmark.circle", title: "Help & support")
-                    }
-                    .padding(.vertical, 4)
-                    .panel(radius: 24)
+                    planCard
+                        .padding(.bottom, 14)
 
-                    HStack {
+                    premiumPromo
+                        .padding(.bottom, 14)
+
+                    menuCard
+
+                    Button {} label: {
                         Text("Log out")
-                            .font(.aeonik(16, .bold))
+                            .font(.aeonik(17, .bold))
                             .foregroundStyle(Color(hex: "FF5363"))
-                        Spacer()
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 18)
+                            .frame(height: 56)
                     }
-                    .padding(.horizontal, 18)
-                    .frame(height: 52)
-                    .panel(radius: 20)
+                    .buttonStyle(.plain)
+                    .darkCardStyle()
+                    .padding(.top, 14)
 
                     Color.clear.frame(height: 30)
                 }
-                .padding(.horizontal, 18)
+                .padding(.horizontal, 16)
                 .padding(.top, 8)
             }
         }
@@ -84,48 +81,219 @@ struct ProfileView: View {
         }
     }
 
-    private var divider: some View {
+    private var header: some View {
+        HStack {
+            SheetCloseButton(action: onClose)
+            Spacer()
+            HStack(spacing: 7) {
+                Image(systemName: "diamond.fill")
+                    .font(.system(size: 13, weight: .semibold))
+                Text("Upgrade")
+                    .font(.aeonik(16, .bold))
+            }
+            .foregroundStyle(Theme.foreground)
+            .padding(.horizontal, 16)
+            .frame(height: 44)
+            .background(Capsule().fill(Color.white.opacity(0.12)))
+            .overlay(Capsule().stroke(Color.white.opacity(0.08), lineWidth: 1))
+        }
+        .padding(.bottom, 10)
+    }
+
+    private func handlePill(icon: String, text: String) -> some View {
+        HStack(spacing: 7) {
+            Image(systemName: icon)
+                .font(.system(size: 14, weight: .semibold))
+            Text(text)
+                .font(.aeonik(15, .bold))
+        }
+        .foregroundStyle(Theme.foreground)
+        .padding(.horizontal, 16)
+        .frame(height: 44)
+        .background(Capsule().fill(Color.white.opacity(0.10)))
+    }
+
+    private var planCard: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Standard")
+                    .font(.aeonik(17, .bold))
+                    .foregroundStyle(Theme.foreground)
+                Text("View plan benefits")
+                    .font(.aeonik(14))
+                    .foregroundStyle(Theme.darkSecondary)
+            }
+            Spacer()
+            Circle()
+                .fill(Color.white.opacity(0.10))
+                .frame(width: 40, height: 40)
+                .overlay(
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(Theme.foreground)
+                )
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .darkCardStyle()
+    }
+
+    private var premiumPromo: some View {
+        ZStack(alignment: .topTrailing) {
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Enjoy 2 months of Premium, on us. Join by 15/12/2026. T&Cs apply")
+                        .font(.aeonik(17, .bold))
+                        .foregroundStyle(Theme.foreground)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Start free trial")
+                        .font(.aeonik(15, .bold))
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 18)
+                        .frame(height: 40)
+                        .background(Capsule().fill(.white))
+                }
+                .padding(.vertical, 16)
+                .padding(.leading, 16)
+                .padding(.trailing, 120)
+                Spacer(minLength: 0)
+            }
+
+            premiumArt
+                .padding(.trailing, 6)
+                .padding(.top, 12)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(Color(hex: "050506"))
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(alignment: .topTrailing) {
+            Image(systemName: "xmark")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Theme.darkSecondary)
+                .padding(12)
+        }
+    }
+
+    private var premiumArt: some View {
+        ZStack(alignment: .trailing) {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Color(hex: "1B2333"))
+                .frame(width: 54, height: 116)
+                .overlay(
+                    Text("Revolut")
+                        .font(.aeonik(8, .bold))
+                        .foregroundStyle(.white.opacity(0.55))
+                        .rotationEffect(.degrees(90))
+                )
+                .offset(x: 44, y: 6)
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Color(hex: "6E7A72"))
+                .frame(width: 58, height: 124)
+                .overlay(
+                    Text("Revolut")
+                        .font(.aeonik(8, .bold))
+                        .foregroundStyle(.white.opacity(0.7))
+                        .rotationEffect(.degrees(90))
+                )
+                .offset(x: 20, y: 2)
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(LinearGradient(colors: [Color(hex: "4C6B51"), Color(hex: "2C3F30")],
+                                     startPoint: .topLeading, endPoint: .bottomTrailing))
+                .frame(width: 64, height: 130)
+                .overlay(alignment: .topTrailing) {
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .stroke(.white.opacity(0.5), lineWidth: 1.2)
+                        .frame(width: 18, height: 13)
+                        .padding(9)
+                }
+                .overlay(
+                    Text("Revolut")
+                        .font(.aeonik(9, .black))
+                        .foregroundStyle(.white.opacity(0.85))
+                        .rotationEffect(.degrees(90))
+                )
+                .offset(x: -6)
+        }
+        .frame(width: 150, height: 140)
+    }
+
+    private var menuCard: some View {
+        VStack(spacing: 0) {
+            menuRow(icon: "envelope.fill", title: "Invite friends", subtitle: "Earn £100 or more")
+            menuDivider
+            menuRow(icon: "gift.fill", title: "Rewards")
+            menuDivider
+            menuRow(icon: "bubble.left.and.bubble.right.fill", title: "Chats", badge: "20")
+            menuDivider
+            menuRow(icon: "person.fill", title: "Personal info")
+            menuDivider
+            menuRow(icon: "building.columns.fill", title: "Account details")
+            menuDivider
+            Button { showIcons = true } label: {
+                menuRow(icon: "app.dashed", title: "App icon", trailing: currentLabel, chevron: true)
+            }
+            .buttonStyle(.plain)
+            menuDivider
+            menuRow(icon: "questionmark.circle", title: "Help & support")
+        }
+        .padding(.vertical, 4)
+        .darkCardStyle()
+    }
+
+    private var menuDivider: some View {
         Rectangle()
             .fill(Color.white.opacity(0.05))
             .frame(height: 1)
-            .padding(.leading, 56)
+            .padding(.leading, 76)
+    }
+
+    private func menuRow(icon: String, title: String, subtitle: String? = nil,
+                         badge: String? = nil, trailing: String? = nil,
+                         chevron: Bool = false) -> some View {
+        HStack(spacing: 16) {
+            Image(systemName: icon)
+                .font(.system(size: 18, weight: .medium))
+                .foregroundStyle(Theme.foreground)
+                .frame(width: 26)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.aeonik(17, .medium))
+                    .foregroundStyle(Theme.foreground)
+                if let subtitle {
+                    Text(subtitle)
+                        .font(.aeonik(14))
+                        .foregroundStyle(Theme.darkSecondary)
+                }
+            }
+            Spacer()
+            if let badge {
+                Text(badge)
+                    .font(.aeonik(13, .bold))
+                    .foregroundStyle(.black)
+                    .frame(width: 30, height: 30)
+                    .background(Circle().fill(.white))
+            }
+            if let trailing {
+                Text(trailing)
+                    .font(.aeonik(14))
+                    .foregroundStyle(Theme.darkSecondary)
+            }
+            if chevron {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.darkSecondary)
+            }
+        }
+        .padding(.horizontal, 18)
+        .frame(height: 62)
     }
 
     private var currentLabel: String {
         guard let currentIcon else { return "Classic" }
         return AppIconOption.all.first { $0.id == currentIcon }?.title ?? "Classic"
-    }
-}
-
-private struct ProfileRow: View {
-    let symbol: String
-    let title: String
-    var chevron: Bool = false
-    var current: String? = nil
-
-    var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: symbol)
-                .font(.system(size: 17, weight: .medium))
-                .foregroundStyle(.white.opacity(0.85))
-                .frame(width: 26)
-            Text(title)
-                .font(.aeonik(16, .medium))
-                .foregroundStyle(.white)
-            Spacer()
-            if let current {
-                Text(current)
-                    .font(.aeonik(14))
-                    .foregroundStyle(.white.opacity(0.55))
-            }
-            if chevron {
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.4))
-            }
-        }
-        .padding(.horizontal, 16)
-        .frame(height: 56)
     }
 }
 

@@ -150,24 +150,29 @@ struct PromoCard: View {
     var body: some View {
         ZStack(alignment: .trailing) {
             HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 5) {
                     Text(title)
-                        .font(.aeonik(17, .bold))
+                        .font(.aeonik(16, .bold))
                         .foregroundStyle(.white)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(subtitle)
-                        .font(.aeonik(13))
+                        .font(.aeonik(12.5))
                         .foregroundStyle(Theme.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 96)
+                .padding(.leading, 16)
+                .padding(.trailing, 118)
+                Spacer(minLength: 0)
             }
-            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 16)
 
             Image("PromoArt")
                 .resizable()
                 .scaledToFill()
-                .frame(width: 152, height: 104)
+                .frame(width: 132, height: 100)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .offset(x: 22)
+                .offset(x: 20)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()

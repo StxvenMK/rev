@@ -120,17 +120,21 @@ struct AbroadCard: View {
     var dark: Bool = false
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Sending money abroad?")
-                    .font(.aeonik(18, .black))
-                    .foregroundStyle(Theme.foreground)
-                Text("Fast and low-fee international payments are available")
-                    .font(.aeonik(14))
-                    .foregroundStyle(dark ? Theme.darkSecondary : .white.opacity(0.72))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 8)
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Sending money abroad?")
+                .font(.aeonik(18, .black))
+                .foregroundStyle(Theme.foreground)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Fast and low-fee international payments are available")
+                .font(.aeonik(14))
+                .foregroundStyle(dark ? Theme.darkSecondary : .white.opacity(0.72))
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .padding(.trailing, 108)
+        .background(alignment: .trailing) {
             ZStack {
                 Circle()
                     .fill(
@@ -139,16 +143,14 @@ struct AbroadCard: View {
                             center: .topLeading, startRadius: 2, endRadius: 90
                         )
                     )
-                    .frame(width: 110, height: 110)
+                    .frame(width: 128, height: 128)
                 Circle()
                     .stroke(Color(hex: "7FA8D9").opacity(0.5), lineWidth: 1)
-                    .frame(width: 110, height: 110)
+                    .frame(width: 128, height: 128)
             }
             .clipShape(Circle())
-            .offset(x: 26, y: -6)
+            .offset(x: 46, y: -2)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
         .modifier(AbroadBackground(dark: dark))
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(alignment: .topTrailing) {

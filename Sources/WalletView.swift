@@ -116,7 +116,7 @@ struct WalletView: View {
             SheetBackground()
 
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     HStack {
                         SheetCloseButton(action: onClose)
                         Spacer()
@@ -136,27 +136,30 @@ struct WalletView: View {
 
                     ATMCard()
 
-                    Color.clear.frame(height: 100)
+                    HStack {
+                        Spacer()
+                        Button {} label: {
+                            HStack(spacing: 8) {
+                                AssetIcon(name: "icn_24_plus", size: 18)
+                                Text("Add new")
+                                    .font(.aeonik(17, .bold))
+                            }
+                            .foregroundStyle(.black)
+                            .padding(.horizontal, 26)
+                            .frame(height: 52)
+                            .background(Capsule().fill(.white))
+                        }
+                        .buttonStyle(.plain)
+                        Spacer()
+                    }
+                    .padding(.top, 8)
+
+                    Color.clear.frame(height: 30)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 18)
                 .padding(.top, 8)
             }
-
-            Button {} label: {
-                HStack(spacing: 8) {
-                    AssetIcon(name: "icn_24_plus", size: 18)
-                        .font(.system(size: 17, weight: .semibold))
-                    Text("Add new")
-                        .font(.aeonik(17, .bold))
-                }
-                .foregroundStyle(.black)
-                .padding(.horizontal, 26)
-                .frame(height: 52)
-                .background(Capsule().fill(.white))
-            }
-            .buttonStyle(.plain)
-            .padding(.bottom, 10)
         }
     }
 }
@@ -202,7 +205,7 @@ struct WalletRow: View {
             Spacer(minLength: 8)
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 9)
+        .padding(.vertical, 7)
     }
 }
 

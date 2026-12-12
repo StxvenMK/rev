@@ -788,13 +788,13 @@ struct PaymentsView: View {
             GeometryReader { geo in
                 HStack(spacing: 12) {
                     AbroadCard(dark: true)
-                        .frame(width: geo.size.width - 84)
+                        .frame(width: geo.size.width - 40)
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
                         .fill(Theme.darkCard)
-                        .frame(width: 64)
+                        .frame(width: 28)
                 }
             }
-            .frame(height: 132)
+            .frame(height: 138)
 
             PageDots(count: 2, active: 0)
                 .frame(maxWidth: .infinity)
