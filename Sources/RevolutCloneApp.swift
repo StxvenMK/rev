@@ -41,7 +41,7 @@ private struct SplashView: View {
             Image("RevolutWordmark")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 92)
+                .frame(width: UIScreen.main.bounds.width * 0.5)
                 .foregroundStyle(.white)
         }
     }
