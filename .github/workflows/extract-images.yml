@@ -26,9 +26,8 @@ jobs:
 
           p = 'cartooldt/CarReader.swift'
           s = open(p).read()
-          s = s.replace('try !isPro(self.car),', 'true,')
-          s = s.replace('let count = catalog.allImageNames()?.count,\n            count != 0',
-                        'let count = catalog.allImageNames()?.count ?? 0,\n            count >= 0')
+          s = re.sub(r'guard\s+try !isPro\(self\.car\),\s+let count = .*?return \[\]\s*\}',
+                     '// guard skipped for pro/theme catalogs', s, flags=re.S)
           s = s.replace('            return T(rendition, name ?? "")\n',
                         '            let r = T(rendition, name ?? "")\n            return r.fileName.isEmpty ? nil : r\n')
           open(p, 'w').write(s)
