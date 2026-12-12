@@ -1,0 +1,43 @@
+workflows:
+  revolut-clone-ipa:
+    name: Build Unsigned IPA
+    max_build_duration: 15
+    instance_type: mac_mini_m2
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Build unsigned arm64 app
+        script: |
+          xcodebuild \
+            -project RevolutClone.xcodeproj \
+            -scheme RevolutClone \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            -arch arm64 \
+            -quiet \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package IPA for TrollStore
+        script: |
+          APP="build/Build/Products/Release-iphoneos/RevolutClone.app"
+          rm -rf Payload RevolutClone.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          codesign --force --deep --sign - Payload/RevolutClone.app || true
+          zip -qr RevolutClone.ipa Payload
+    artifacts:
+      - RevolutClone.ipa
