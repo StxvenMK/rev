@@ -65,6 +65,7 @@ struct TransactionsView: View {
 
                     Color.clear.frame(height: 24)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 18)
                 .padding(.top, 8)
             }

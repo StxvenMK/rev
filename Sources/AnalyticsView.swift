@@ -52,6 +52,7 @@ struct AnalyticsView: View {
                     TripsCard()
                     Color.clear.frame(height: 30)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 18)
                 .padding(.top, 8)
             }
@@ -308,7 +309,9 @@ struct TripsCard: View {
                     }
                 }
                 .clipped()
+                .allowsHitTesting(false)
             }
+            .frame(maxWidth: .infinity)
             .frame(height: 96)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }

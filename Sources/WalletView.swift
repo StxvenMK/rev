@@ -128,6 +128,7 @@ struct WalletView: View {
 
                     Color.clear.frame(height: 100)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 18)
                 .padding(.top, 8)
             }
@@ -203,6 +204,7 @@ struct ATMCard: View {
                 }
             }
             .clipped()
+            .allowsHitTesting(false)
 
             HStack {
                 Text("Find ATMs nearby")
@@ -215,6 +217,7 @@ struct ATMCard: View {
             }
             .padding(16)
         }
+        .frame(maxWidth: .infinity)
         .frame(height: 116)
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(alignment: .topLeading) {
