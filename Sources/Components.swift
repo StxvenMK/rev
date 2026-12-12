@@ -26,6 +26,9 @@ struct BackgroundGradient: View {
 }
 
 struct TopBar: View {
+    var onAnalytics: () -> Void = {}
+    var onWallet: () -> Void = {}
+
     var body: some View {
         HStack(spacing: 10) {
             Circle()
@@ -52,10 +55,16 @@ struct TopBar: View {
             .background(Capsule().fill(Theme.pill))
             .overlay(Capsule().stroke(Color.white.opacity(0.06), lineWidth: 1))
 
-            Circle().fill(Theme.pill).frame(width: 44, height: 44)
-                .overlay(Image(systemName: "chart.bar.fill").font(.system(size: 16, weight: .semibold)))
-            Circle().fill(Theme.pill).frame(width: 44, height: 44)
-                .overlay(Image(systemName: "creditcard.fill").font(.system(size: 16, weight: .semibold)))
+            Button(action: onAnalytics) {
+                Circle().fill(Theme.pill).frame(width: 44, height: 44)
+                    .overlay(Image(systemName: "chart.bar.fill").font(.system(size: 16, weight: .semibold)))
+            }
+            .buttonStyle(.plain)
+            Button(action: onWallet) {
+                Circle().fill(Theme.pill).frame(width: 44, height: 44)
+                    .overlay(Image(systemName: "creditcard.fill").font(.system(size: 16, weight: .semibold)))
+            }
+            .buttonStyle(.plain)
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 16)
@@ -241,6 +250,7 @@ struct TransactionRow: View {
 
 struct TransactionCard: View {
     let transactions: [Transaction]
+    var onSeeAll: (() -> Void)? = nil
 
     var body: some View {
         VStack(spacing: 0) {
@@ -252,6 +262,20 @@ struct TransactionCard: View {
                         .frame(height: 1)
                         .padding(.leading, 76)
                 }
+            }
+
+            if let onSeeAll {
+                Rectangle()
+                    .fill(Color.white.opacity(0.05))
+                    .frame(height: 1)
+                Button(action: onSeeAll) {
+                    Text("See all")
+                        .font(.aeonik(16, .bold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 48)
+                }
+                .buttonStyle(.plain)
             }
         }
         .padding(.vertical, 4)

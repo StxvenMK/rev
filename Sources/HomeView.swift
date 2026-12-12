@@ -3,13 +3,17 @@ import SwiftUI
 struct HomeView: View {
     private let account = MockData.account
     private let transactions = MockData.transactions
+    @State private var overlay: Overlay?
 
     var body: some View {
         ZStack(alignment: .bottom) {
             BackgroundGradient()
 
             VStack(spacing: 0) {
-                TopBar()
+                TopBar(
+                    onAnalytics: { overlay = .analytics },
+                    onWallet: { overlay = .wallet }
+                )
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 18) {
@@ -21,7 +25,9 @@ struct HomeView: View {
                             subtitle: "And £20 when they start saving. Until 3 January. T&Cs apply"
                         )
                         PageDots(count: 4, active: 0)
-                        TransactionCard(transactions: transactions)
+                        TransactionCard(transactions: transactions) {
+                            overlay = .transactions
+                        }
                         Color.clear.frame(height: 120)
                     }
                     .padding(.horizontal, 16)
@@ -31,6 +37,16 @@ struct HomeView: View {
             TabBar()
                 .padding(.horizontal, 16)
                 .padding(.bottom, 4)
+        }
+        .fullScreenCover(item: $overlay) { screen in
+            switch screen {
+            case .wallet:
+                WalletView { overlay = nil }
+            case .analytics:
+                AnalyticsView { overlay = nil }
+            case .transactions:
+                TransactionsView { overlay = nil }
+            }
         }
     }
 
@@ -51,7 +67,7 @@ struct HomeView: View {
                     .foregroundStyle(Theme.secondaryText)
             }
 
-            Button {} label: {
+            Button { overlay = .wallet } label: {
                 Text("Accounts")
                     .font(.aeonik(15, .bold))
                     .foregroundStyle(.white)
