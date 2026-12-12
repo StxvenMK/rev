@@ -86,11 +86,11 @@ struct BalanceText: View {
     var body: some View {
         HStack(alignment: .lastTextBaseline, spacing: 0) {
             Text("£\(groupedPounds(pounds))")
-                .font(.aeonik(56, .bold))
+                .font(.aeonik(40, .bold))
             Text(".")
-                .font(.aeonik(56, .bold))
+                .font(.aeonik(40, .bold))
             Text(String(format: "%02d", pence))
-                .font(.aeonik(34, .bold))
+                .font(.aeonik(24, .bold))
         }
         .foregroundStyle(.white)
         .minimumScaleFactor(0.6)
@@ -105,9 +105,9 @@ struct ActionButton: View {
     var body: some View {
         VStack(spacing: 8) {
             ZStack {
-                Circle().fill(Theme.pill).frame(width: 56, height: 56)
+                Circle().fill(Theme.pill).frame(width: 52, height: 52)
                 Image(systemName: icon)
-                    .font(.system(size: 22, weight: .semibold))
+                    .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(.white)
             }
             Text(label)
@@ -151,7 +151,7 @@ struct PromoCard: View {
             .padding(16)
 
             CardArt()
-                .frame(width: 128, height: 100)
+                .frame(width: 118, height: 92)
                 .offset(x: 30)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

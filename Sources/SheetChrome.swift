@@ -46,7 +46,7 @@ struct SheetTitle: View {
 
     var body: some View {
         Text(text)
-            .font(.aeonik(38, .black))
+            .font(.aeonik(30, .black))
             .foregroundStyle(.white)
             .padding(.top, 6)
     }

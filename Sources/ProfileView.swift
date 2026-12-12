@@ -31,7 +31,7 @@ struct ProfileView: View {
 
                     HStack(spacing: 16) {
                         Text("SA")
-                            .font(.aeonik(28, .black))
+                            .font(.aeonik(24, .black))
                             .foregroundStyle(.white)
                             .frame(width: 76, height: 76)
                             .background(Circle().fill(Color.white.opacity(0.14)))
@@ -157,7 +157,7 @@ struct IconPickerSheet: View {
                                     .frame(height: 88)
                                     .overlay(
                                         Text("R")
-                                            .font(.aeonik(40, .black))
+                                            .font(.aeonik(30, .black))
                                             .foregroundStyle(option.darkMark ? Color(hex: "141416") : .white)
                                     )
                                     .overlay(alignment: .bottomTrailing) {

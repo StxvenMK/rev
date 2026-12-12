@@ -58,7 +58,7 @@ struct AssetDetailSheet: View {
                             .font(.aeonik(13))
                             .foregroundStyle(.white.opacity(0.55))
                         Text(asset.price)
-                            .font(.aeonik(40, .black))
+                            .font(.aeonik(30, .black))
                             .foregroundStyle(.white)
                         HStack(spacing: 5) {
                             Image(systemName: asset.positive ? "arrowtriangle.up.fill" : "arrowtriangle.down.fill")
@@ -70,7 +70,7 @@ struct AssetDetailSheet: View {
                     }
 
                     Sparkline(values: asset.series)
-                        .frame(height: 190)
+                        .frame(height: 150)
                         .padding(.top, 4)
 
                     HStack(spacing: 6) {

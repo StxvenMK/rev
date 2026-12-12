@@ -29,7 +29,7 @@ struct HomeView: View {
                         TransactionCard(transactions: transactions) {
                             overlay = .transactions
                         }
-                        Color.clear.frame(height: 120)
+                        Color.clear.frame(height: 100)
                     }
                     .padding(.horizontal, 16)
                 }

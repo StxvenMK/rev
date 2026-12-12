@@ -30,7 +30,7 @@ struct ScreenScaffold<Content: View>: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
                     content
-                    Color.clear.frame(height: 120)
+                    Color.clear.frame(height: 104)
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
@@ -107,7 +107,7 @@ struct InvestView: View {
                     .font(.aeonik(14))
                     .foregroundStyle(.white.opacity(0.6))
                 Text("£1,204.32")
-                    .font(.aeonik(40, .black))
+                    .font(.aeonik(30, .black))
                     .foregroundStyle(.white)
                 HStack(spacing: 5) {
                     Image(systemName: "arrowtriangle.up.fill").font(.system(size: 9))
@@ -160,7 +160,7 @@ struct InvestView: View {
                 }
                 .padding(18)
             }
-            .frame(height: 120)
+            .frame(height: 104)
         }
         .sheet(item: $selected) { asset in
             AssetDetailSheet(asset: asset) { selected = nil }
@@ -249,7 +249,7 @@ struct CryptoView: View {
         ScreenScaffold {
             HStack {
                 Text("Crypto")
-                    .font(.aeonik(34, .black))
+                    .font(.aeonik(26, .black))
                     .foregroundStyle(.white)
                 Spacer()
                 HStack(spacing: 10) {
@@ -263,7 +263,7 @@ struct CryptoView: View {
                     .font(.aeonik(14))
                     .foregroundStyle(.white.opacity(0.6))
                 Text("£312.44")
-                    .font(.aeonik(34, .black))
+                    .font(.aeonik(26, .black))
                     .foregroundStyle(.white)
                 Text("+£9.62 (3.2%) today")
                     .font(.aeonik(14, .bold))
@@ -426,7 +426,7 @@ struct PaymentsView: View {
         ScreenScaffold {
             HStack {
                 Text("Payments")
-                    .font(.aeonik(34, .black))
+                    .font(.aeonik(26, .black))
                     .foregroundStyle(.white)
                 Spacer()
                 HStack(spacing: 10) {
@@ -514,7 +514,7 @@ struct RevPointsView: View {
         ScreenScaffold {
             HStack {
                 Text("RevPoints")
-                    .font(.aeonik(34, .black))
+                    .font(.aeonik(26, .black))
                     .foregroundStyle(.white)
                 Spacer()
                 CircleIconButton(symbol: "info.circle")
@@ -525,7 +525,7 @@ struct RevPointsView: View {
                     .font(.aeonik(14))
                     .foregroundStyle(.white.opacity(0.6))
                 Text("12,480")
-                    .font(.aeonik(44, .black))
+                    .font(.aeonik(28, .black))
                     .foregroundStyle(.white)
                 Text("5,520 pts to the next tier")
                     .font(.aeonik(14, .bold))

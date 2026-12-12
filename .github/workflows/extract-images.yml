@@ -56,7 +56,7 @@ jobs:
           mkdir -p keep
           find raw -type f \( -iname '*.png' -o -iname '*.pdf' -o -iname '*.jpg' \) | while read -r f; do
             base=$(basename "$f")
-            if echo "$base" | grep -qiE 'card|appicon|avatar|reward|promo|logo|confetti|esim|globe|map|trophy|gift|revolut'; then
+            if echo "$base" | grep -qiE 'icn_|card|appicon|avatar|reward|promo|logo|confetti|esim|globe|map|trophy|gift|revolut'; then
               rel=${f#raw/}
               d="keep/${rel%/*}"
               mkdir -p "$d"

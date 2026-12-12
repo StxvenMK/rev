@@ -126,7 +126,7 @@ struct WalletView: View {
 
                     ATMCard()
 
-                    Color.clear.frame(height: 110)
+                    Color.clear.frame(height: 100)
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 8)
@@ -215,7 +215,7 @@ struct ATMCard: View {
             }
             .padding(16)
         }
-        .frame(height: 132)
+        .frame(height: 116)
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(alignment: .topLeading) {
             Text("Hartfield")

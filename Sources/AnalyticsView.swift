@@ -121,7 +121,7 @@ struct SpentCard: View {
                 .font(.aeonik(15))
                 .foregroundStyle(.white.opacity(0.6))
             Text("£614")
-                .font(.aeonik(34, .black))
+                .font(.aeonik(22, .black))
                 .foregroundStyle(.white)
                 .padding(.top, 2)
             HStack(spacing: 4) {
@@ -134,7 +134,7 @@ struct SpentCard: View {
             .padding(.top, 2)
 
             Sparkline(values: [0.08, 0.30, 0.28, 0.33, 0.36, 0.70, 0.72, 0.74, 0.86, 0.88, 0.98])
-                .frame(height: 104)
+                .frame(height: 88)
                 .padding(.top, 10)
                 .padding(.leading, 74)
 
@@ -169,7 +169,7 @@ struct IncomeCard: View {
                 .font(.aeonik(14))
                 .foregroundStyle(.white.opacity(0.6))
             Text("£187")
-                .font(.aeonik(26, .black))
+                .font(.aeonik(22, .black))
                 .foregroundStyle(.white)
             HStack(spacing: 4) {
                 Image(systemName: "arrowtriangle.down.fill")
@@ -190,7 +190,7 @@ struct IncomeCard: View {
             .padding(.top, 12)
         }
         .padding(16)
-        .frame(maxWidth: .infinity, minHeight: 210, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: 152, alignment: .topLeading)
         .panel(radius: 22)
     }
 }
@@ -202,7 +202,7 @@ struct NetCashflowCard: View {
                 .font(.aeonik(14))
                 .foregroundStyle(.white.opacity(0.6))
             Text("−£428")
-                .font(.aeonik(26, .black))
+                .font(.aeonik(22, .black))
                 .foregroundStyle(.white)
 
             HStack(alignment: .bottom, spacing: 12) {
@@ -220,7 +220,7 @@ struct NetCashflowCard: View {
             .padding(.top, 10)
         }
         .padding(16)
-        .frame(maxWidth: .infinity, minHeight: 210, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: 152, alignment: .topLeading)
         .panel(radius: 22)
     }
 
@@ -244,7 +244,7 @@ struct TotalAssetsCard: View {
                     .font(.aeonik(14))
                     .foregroundStyle(.white.opacity(0.6))
                 Text("£731")
-                    .font(.aeonik(30, .black))
+                    .font(.aeonik(24, .black))
                     .foregroundStyle(.white)
 
                 Spacer(minLength: 26)
@@ -258,17 +258,17 @@ struct TotalAssetsCard: View {
             ZStack {
                 Circle()
                     .stroke(Color.white.opacity(0.07), lineWidth: 12)
-                    .frame(width: 150, height: 150)
+                    .frame(width: 104, height: 104)
                 Circle()
                     .trim(from: 0.02, to: 0.985)
                     .stroke(Color(hex: "5B8DEF"), style: StrokeStyle(lineWidth: 12, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                    .frame(width: 150, height: 150)
+                    .frame(width: 104, height: 104)
                 Circle()
                     .trim(from: 0.0, to: 0.015)
                     .stroke(Color(hex: "F5822A"), style: StrokeStyle(lineWidth: 12, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                    .frame(width: 150, height: 150)
+                    .frame(width: 104, height: 104)
             }
         }
         .padding(18)
