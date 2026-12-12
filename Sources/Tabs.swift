@@ -48,9 +48,15 @@ struct CircleIconButton: View {
             .fill(Theme.pill)
             .frame(width: size, height: size)
             .overlay(
-                Image(systemName: symbol)
-                    .font(.system(size: size * 0.36, weight: .semibold))
-                    .foregroundStyle(.white)
+                Group {
+                    if symbol.hasPrefix("icn_") {
+                        AssetIcon(name: symbol, size: size * 0.46)
+                    } else {
+                        Image(systemName: symbol)
+                            .font(.system(size: size * 0.36, weight: .semibold))
+                    }
+                }
+                .foregroundStyle(.white)
             )
     }
 }
@@ -97,8 +103,8 @@ struct InvestView: View {
                     .background(Circle().fill(Color.white.opacity(0.16)))
                 Spacer()
                 HStack(spacing: 10) {
-                    CircleIconButton(symbol: "bell.fill")
-                    CircleIconButton(symbol: "ellipsis")
+                    CircleIconButton(symbol: "icn_24_bell")
+                    CircleIconButton(symbol: "icn_24_more_ios")
                 }
             }
 
@@ -253,8 +259,8 @@ struct CryptoView: View {
                     .foregroundStyle(.white)
                 Spacer()
                 HStack(spacing: 10) {
-                    CircleIconButton(symbol: "magnifyingglass")
-                    CircleIconButton(symbol: "plus")
+                    CircleIconButton(symbol: "icn_24_search")
+                    CircleIconButton(symbol: "icn_24_plus")
                 }
             }
 
@@ -430,16 +436,16 @@ struct PaymentsView: View {
                     .foregroundStyle(.white)
                 Spacer()
                 HStack(spacing: 10) {
-                    CircleIconButton(symbol: "camera.fill")
-                    CircleIconButton(symbol: "magnifyingglass")
+                    CircleIconButton(symbol: "icn_24_scan_qr")
+                    CircleIconButton(symbol: "icn_24_search")
                 }
             }
 
             HStack(spacing: 0) {
-                PaymentAction(symbol: "arrow.up.right", label: "Send")
-                PaymentAction(symbol: "arrow.down.left", label: "Request")
-                PaymentAction(symbol: "arrow.left.arrow.right", label: "Split")
-                PaymentAction(symbol: "building.columns.fill", label: "Bank")
+                PaymentAction(symbol: "icn_24_arrow_send", label: "Send")
+                PaymentAction(symbol: "icn_24_arrow_request", label: "Request")
+                PaymentAction(symbol: "icn_24_arrow_split", label: "Split")
+                PaymentAction(symbol: "icn_24_bank", label: "Bank")
             }
             .padding(.vertical, 16)
             .cardStyle()
@@ -483,11 +489,16 @@ private struct PaymentAction: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: symbol)
-                .font(.system(size: 19, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 52, height: 52)
-                .background(Circle().fill(Color.white.opacity(0.10)))
+            Group {
+                if symbol.hasPrefix("icn_") {
+                    AssetIcon(name: symbol, size: 22)
+                } else {
+                    Image(systemName: symbol).font(.system(size: 19, weight: .semibold))
+                }
+            }
+            .foregroundStyle(.white)
+            .frame(width: 52, height: 52)
+            .background(Circle().fill(Color.white.opacity(0.10)))
             Text(label)
                 .font(.aeonik(13, .medium))
                 .foregroundStyle(.white.opacity(0.8))
@@ -517,7 +528,7 @@ struct RevPointsView: View {
                     .font(.aeonik(26, .black))
                     .foregroundStyle(.white)
                 Spacer()
-                CircleIconButton(symbol: "info.circle")
+                CircleIconButton(symbol: "icn_24_globe")
             }
 
             VStack(alignment: .leading, spacing: 4) {

@@ -25,6 +25,19 @@ struct BackgroundGradient: View {
     }
 }
 
+struct AssetIcon: View {
+    let name: String
+    var size: CGFloat = 24
+
+    var body: some View {
+        Image(name)
+            .renderingMode(.template)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+    }
+}
+
 struct TopBar: View {
     var onAnalytics: () -> Void = {}
     var onWallet: () -> Void = {}
@@ -47,7 +60,7 @@ struct TopBar: View {
             .buttonStyle(.plain)
 
             HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass")
+                AssetIcon(name: "icn_24_search", size: 18)
                     .foregroundStyle(Theme.secondaryText)
                 Text("Search")
                     .foregroundStyle(Theme.secondaryText)
@@ -61,12 +74,12 @@ struct TopBar: View {
 
             Button(action: onAnalytics) {
                 Circle().fill(Theme.pill).frame(width: 44, height: 44)
-                    .overlay(Image(systemName: "chart.bar.fill").font(.system(size: 16, weight: .semibold)))
+                    .overlay(AssetIcon(name: "icn_24_bar_chart", size: 20))
             }
             .buttonStyle(.plain)
             Button(action: onWallet) {
                 Circle().fill(Theme.pill).frame(width: 44, height: 44)
-                    .overlay(Image(systemName: "creditcard.fill").font(.system(size: 16, weight: .semibold)))
+                    .overlay(AssetIcon(name: "icn_24_credit_card", size: 20))
             }
             .buttonStyle(.plain)
         }
@@ -106,8 +119,7 @@ struct ActionButton: View {
         VStack(spacing: 8) {
             ZStack {
                 Circle().fill(Theme.pill).frame(width: 52, height: 52)
-                Image(systemName: icon)
-                    .font(.system(size: 20, weight: .semibold))
+                AssetIcon(name: icon, size: 22)
                     .foregroundStyle(.white)
             }
             Text(label)
@@ -123,10 +135,10 @@ struct ActionButton: View {
 struct ActionRow: View {
     var body: some View {
         HStack(spacing: 8) {
-            ActionButton(icon: "plus", label: "Add money")
-            ActionButton(icon: "arrow.triangle.swap", label: "Move")
-            ActionButton(icon: "building.columns", label: "Details")
-            ActionButton(icon: "ellipsis", label: "More")
+            ActionButton(icon: "icn_24_plus", label: "Add money")
+            ActionButton(icon: "icn_24_arrow_exchange", label: "Move")
+            ActionButton(icon: "icn_24_bank", label: "Details")
+            ActionButton(icon: "icn_24_more_ios", label: "More")
         }
     }
 }
@@ -296,20 +308,13 @@ enum Tab: String, CaseIterable {
     case crypto = "Crypto"
     case revPoints = "RevPoints"
 
-    var letter: String? {
+    var asset: String {
         switch self {
-        case .home: return "R"
-        case .crypto: return "₿"
-        default: return nil
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .invest: return "chart.bar.xaxis"
-        case .payments: return "arrow.left.arrow.right"
-        case .revPoints: return "hexagon"
-        default: return ""
+        case .home: return "icn_24_home"
+        case .invest: return "icn_24_invest"
+        case .payments: return "icn_24_arrow_exchange"
+        case .crypto: return "icn_24_bitcoin"
+        case .revPoints: return "icn_24_revpoints"
         }
     }
 }
@@ -351,12 +356,6 @@ struct TabBar: View {
 
     @ViewBuilder
     private func tabIcon(_ tab: Tab) -> some View {
-        if let letter = tab.letter {
-            Text(letter)
-                .font(.aeonik(20, .black))
-        } else {
-            Image(systemName: tab.symbol)
-                .font(.system(size: 18, weight: .semibold))
-        }
+        AssetIcon(name: tab.asset, size: 22)
     }
 }

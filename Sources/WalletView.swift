@@ -134,7 +134,7 @@ struct WalletView: View {
 
             Button {} label: {
                 HStack(spacing: 8) {
-                    Image(systemName: "plus")
+                    AssetIcon(name: "icn_24_plus", size: 18)
                         .font(.system(size: 17, weight: .semibold))
                     Text("Add new")
                         .font(.aeonik(17, .bold))
