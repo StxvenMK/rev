@@ -23,9 +23,6 @@ struct WalletCardItem: Identifiable {
 
 extension WalletCardItem {
     static let all: [WalletCardItem] = [
-        .init(name: "Disposable", subtitle: "Regenerates details after each use", style: .disposable, frozen: false),
-        .init(name: "Revolut Pay", subtitle: "A secure 1-click checkout", style: .revolutPay, frozen: false),
-        .init(name: "New main", subtitle: "??5933, 09/31", style: .blue, frozen: false),
         .init(name: "Physical", subtitle: "••8631, 08/27", style: .pink, frozen: false),
         .init(name: "YouTube Premium", subtitle: "••3804, 05/27", style: .slate, frozen: false),
         .init(name: "Real Debrid", subtitle: "••8599, 12/29", style: .lime, frozen: false),
@@ -120,9 +117,15 @@ struct WalletView: View {
 
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 16) {
-                    SheetCloseButton(action: onClose)
-                    SheetTitle(text: "Wallet")
-                        .padding(.bottom, 2)
+                    HStack {
+                        SheetCloseButton(action: onClose)
+                        Spacer()
+                        Text("Wallet")
+                            .font(.aeonik(17, .bold))
+                            .foregroundStyle(.white)
+                        Spacer()
+                        Color.clear.frame(width: 44, height: 44)
+                    }
 
                     VStack(spacing: 0) {
                         ForEach(WalletCardItem.all) { item in
