@@ -12,7 +12,8 @@ struct HomeView: View {
             VStack(spacing: 0) {
                 TopBar(
                     onAnalytics: { overlay = .analytics },
-                    onWallet: { overlay = .wallet }
+                    onWallet: { overlay = .wallet },
+                    onProfile: { overlay = .profile }
                 )
 
                 ScrollView(showsIndicators: false) {
@@ -40,6 +41,8 @@ struct HomeView: View {
                 WalletView { overlay = nil }
             case .analytics:
                 AnalyticsView { overlay = nil }
+            case .profile:
+                ProfileView { overlay = nil }
             case .transactions:
                 TransactionsView { overlay = nil }
             }

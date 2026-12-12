@@ -77,6 +77,8 @@ private struct InvestHolding: Identifiable {
 }
 
 struct InvestView: View {
+    @State private var selected: AssetDetail?
+
     private let holdings: [InvestHolding] = [
         .init(ticker: "VUSA", name: "Vanguard S&P 500", value: "£412.08", change: "+1.2%", positive: true, color: Color(hex: "2C6E49")),
         .init(ticker: "AAPL", name: "Apple", value: "£286.44", change: "+0.8%", positive: true, color: Color(hex: "4A4A52")),
@@ -134,7 +136,10 @@ struct InvestView: View {
 
             VStack(spacing: 0) {
                 ForEach(Array(holdings.enumerated()), id: \.element.id) { index, item in
-                    HoldingRow(item: item)
+                    Button { selected = detail(for: item) } label: {
+                        HoldingRow(item: item)
+                    }
+                    .buttonStyle(.plain)
                     if index < holdings.count - 1 {
                         Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1).padding(.leading, 64)
                     }
@@ -157,6 +162,30 @@ struct InvestView: View {
             }
             .frame(height: 120)
         }
+        .sheet(item: $selected) { asset in
+            AssetDetailSheet(asset: asset) { selected = nil }
+        }
+    }
+
+    private func detail(for item: InvestHolding) -> AssetDetail {
+        AssetDetail(
+            symbol: item.ticker,
+            name: item.name,
+            price: item.value,
+            change: item.change,
+            positive: item.positive,
+            tint: item.color,
+            eyebrow: "Your position",
+            series: [0.22, 0.30, 0.26, 0.36, 0.32, 0.46, 0.42, 0.50, 0.48, 0.64, 0.72, 0.68, 0.84, 0.92],
+            stats: [
+                AssetStat(label: "Open", value: item.value),
+                AssetStat(label: "Day high", value: "£418.20"),
+                AssetStat(label: "Day low", value: "£402.61"),
+                AssetStat(label: "Volume", value: "2.4M"),
+                AssetStat(label: "Mkt cap", value: "£412.1B"),
+                AssetStat(label: "Holdings", value: "1.24 units")
+            ]
+        )
     }
 }
 
@@ -206,6 +235,8 @@ private struct Coin: Identifiable {
 }
 
 struct CryptoView: View {
+    @State private var selected: AssetDetail?
+
     private let movers: [Coin] = [
         .init(symbol: "SOL", name: "Solana", change: "+8.2%", positive: true, color: Color(hex: "6B4BD6")),
         .init(symbol: "XRP", name: "XRP", change: "−3.1%", positive: false, color: Color(hex: "3A3A44")),
@@ -241,31 +272,40 @@ struct CryptoView: View {
             .padding(.top, 2)
 
             HStack(spacing: 12) {
-                CoinCard(symbol: "₿", name: "Bitcoin", price: "£8,432.10", change: "+2.4%", positive: true, tint: Color(hex: "C98A2E"), values: [0.2, 0.3, 0.26, 0.4, 0.36, 0.52, 0.6, 0.58, 0.74, 0.86])
-                CoinCard(symbol: "Ξ", name: "Ethereum", price: "£2,210.55", change: "−1.2%", positive: false, tint: Color(hex: "6A6ACF"), values: [0.8, 0.72, 0.76, 0.64, 0.68, 0.54, 0.46, 0.5, 0.4, 0.34])
+                Button { selected = btc } label: {
+                    CoinCard(symbol: "₿", name: "Bitcoin", price: "£8,432.10", change: "+2.4%", positive: true, tint: Color(hex: "C98A2E"), values: [0.2, 0.3, 0.26, 0.4, 0.36, 0.52, 0.6, 0.58, 0.74, 0.86])
+                }
+                .buttonStyle(.plain)
+                Button { selected = eth } label: {
+                    CoinCard(symbol: "Ξ", name: "Ethereum", price: "£2,210.55", change: "−1.2%", positive: false, tint: Color(hex: "6A6ACF"), values: [0.8, 0.72, 0.76, 0.64, 0.68, 0.54, 0.46, 0.5, 0.4, 0.34])
+                }
+                .buttonStyle(.plain)
             }
 
             SectionLabel(text: "Top movers")
 
             VStack(spacing: 0) {
                 ForEach(Array(movers.enumerated()), id: \.element.id) { index, coin in
-                    HStack(spacing: 14) {
-                        Text(coin.symbol.prefix(1))
-                            .font(.aeonik(15, .black))
-                            .foregroundStyle(.white)
-                            .frame(width: 40, height: 40)
-                            .background(Circle().fill(coin.color))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(coin.name).font(.aeonik(15, .bold)).foregroundStyle(.white)
-                            Text(coin.symbol).font(.aeonik(13)).foregroundStyle(.white.opacity(0.55))
+                    Button { selected = detail(for: coin) } label: {
+                        HStack(spacing: 14) {
+                            Text(coin.symbol.prefix(1))
+                                .font(.aeonik(15, .black))
+                                .foregroundStyle(.white)
+                                .frame(width: 40, height: 40)
+                                .background(Circle().fill(coin.color))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(coin.name).font(.aeonik(15, .bold)).foregroundStyle(.white)
+                                Text(coin.symbol).font(.aeonik(13)).foregroundStyle(.white.opacity(0.55))
+                            }
+                            Spacer()
+                            Text(coin.change)
+                                .font(.aeonik(14, .bold))
+                                .foregroundStyle(coin.positive ? Color(hex: "1AC097") : Color(hex: "FF5363"))
                         }
-                        Spacer()
-                        Text(coin.change)
-                            .font(.aeonik(14, .bold))
-                            .foregroundStyle(coin.positive ? Color(hex: "1AC097") : Color(hex: "FF5363"))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 11)
                     }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 11)
+                    .buttonStyle(.plain)
                     if index < movers.count - 1 {
                         Rectangle().fill(Color.white.opacity(0.05)).frame(height: 1).padding(.leading, 68)
                     }
@@ -274,6 +314,72 @@ struct CryptoView: View {
             .padding(.vertical, 4)
             .cardStyle()
         }
+        .sheet(item: $selected) { asset in
+            AssetDetailSheet(asset: asset) { selected = nil }
+        }
+    }
+
+    private var btc: AssetDetail {
+        AssetDetail(
+            symbol: "BTC",
+            name: "Bitcoin",
+            price: "£8,432.10",
+            change: "+2.4%",
+            positive: true,
+            tint: Color(hex: "C98A2E"),
+            eyebrow: "Market price",
+            series: [0.2, 0.3, 0.26, 0.4, 0.36, 0.52, 0.6, 0.58, 0.74, 0.86],
+            stats: [
+                AssetStat(label: "24h high", value: "£8,510.40"),
+                AssetStat(label: "24h low", value: "£8,204.11"),
+                AssetStat(label: "Volume", value: "£18.4B"),
+                AssetStat(label: "Mkt cap", value: "£1.62T"),
+                AssetStat(label: "Holdings", value: "0.0032 BTC"),
+                AssetStat(label: "Value", value: "£142.98")
+            ]
+        )
+    }
+
+    private var eth: AssetDetail {
+        AssetDetail(
+            symbol: "ETH",
+            name: "Ethereum",
+            price: "£2,210.55",
+            change: "−1.2%",
+            positive: false,
+            tint: Color(hex: "6A6ACF"),
+            eyebrow: "Market price",
+            series: [0.8, 0.72, 0.76, 0.64, 0.68, 0.54, 0.46, 0.5, 0.4, 0.34],
+            stats: [
+                AssetStat(label: "24h high", value: "£2,248.90"),
+                AssetStat(label: "24h low", value: "£2,182.04"),
+                AssetStat(label: "Volume", value: "£9.1B"),
+                AssetStat(label: "Mkt cap", value: "£265.7B"),
+                AssetStat(label: "Holdings", value: "0.0075 ETH"),
+                AssetStat(label: "Value", value: "£169.46")
+            ]
+        )
+    }
+
+    private func detail(for coin: Coin) -> AssetDetail {
+        AssetDetail(
+            symbol: coin.symbol,
+            name: coin.name,
+            price: "£24.18",
+            change: coin.change,
+            positive: coin.positive,
+            tint: coin.color,
+            eyebrow: "Market price",
+            series: [0.3, 0.36, 0.3, 0.44, 0.4, 0.5, 0.46, 0.6, 0.56, 0.7],
+            stats: [
+                AssetStat(label: "24h high", value: "£25.02"),
+                AssetStat(label: "24h low", value: "£23.44"),
+                AssetStat(label: "Volume", value: "£842M"),
+                AssetStat(label: "Mkt cap", value: "£11.4B"),
+                AssetStat(label: "Rank", value: "#6"),
+                AssetStat(label: "Supply", value: "471M")
+            ]
+        )
     }
 }
 

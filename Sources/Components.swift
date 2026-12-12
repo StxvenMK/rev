@@ -28,19 +28,23 @@ struct BackgroundGradient: View {
 struct TopBar: View {
     var onAnalytics: () -> Void = {}
     var onWallet: () -> Void = {}
+    var onProfile: () -> Void = {}
 
     var body: some View {
         HStack(spacing: 10) {
-            Circle()
-                .fill(Theme.pill)
-                .frame(width: 44, height: 44)
-                .overlay(Text("SA").font(.aeonik(15, .bold)))
-                .overlay(alignment: .topTrailing) {
-                    Circle()
-                        .fill(Color(hex: "FF5449"))
-                        .frame(width: 9, height: 9)
-                        .offset(x: 1, y: 1)
-                }
+            Button(action: onProfile) {
+                Circle()
+                    .fill(Theme.pill)
+                    .frame(width: 44, height: 44)
+                    .overlay(Text("SA").font(.aeonik(15, .bold)))
+                    .overlay(alignment: .topTrailing) {
+                        Circle()
+                            .fill(Color(hex: "FF5449"))
+                            .frame(width: 9, height: 9)
+                            .offset(x: 1, y: 1)
+                    }
+            }
+            .buttonStyle(.plain)
 
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
