@@ -1,6 +1,10 @@
 import Foundation
 
 enum DebugLaunch {
+    static var isScreenshotRun: Bool {
+        !(ProcessInfo.processInfo.environment["SCREEN"] ?? "").isEmpty
+    }
+
     private static var screen: String {
         ProcessInfo.processInfo.environment["SCREEN"] ?? ""
     }
