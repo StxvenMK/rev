@@ -12,10 +12,10 @@ struct HomeView: View {
                 TopBar()
 
                 ScrollView(showsIndicators: false) {
-                    VStack(spacing: 22) {
+                    VStack(spacing: 18) {
                         balanceSection
                         ActionRow()
-                            .padding(.top, 4)
+                            .padding(.top, 18)
                         PromoCard(
                             title: "Refer a friend, earn £80",
                             subtitle: "And £20 when they start saving. Until 3 January. T&Cs apply"
@@ -60,9 +60,9 @@ struct HomeView: View {
                     .background(Capsule().fill(Theme.pill))
             }
             .buttonStyle(.plain)
-            .padding(.top, 8)
+            .padding(.top, 26)
         }
-        .padding(.top, 6)
+        .padding(.top, 30)
     }
 }
 

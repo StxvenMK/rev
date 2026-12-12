@@ -32,11 +32,11 @@ struct TopBar: View {
                 .fill(Theme.pill)
                 .frame(width: 44, height: 44)
                 .overlay(Text("SA").font(.system(size: 15, weight: .semibold)))
-                .overlay(alignment: .top) {
+                .overlay(alignment: .topTrailing) {
                     Circle()
                         .fill(Color(hex: "FF5449"))
                         .frame(width: 9, height: 9)
-                        .offset(y: 5)
+                        .offset(x: 1, y: 1)
                 }
 
             HStack(spacing: 8) {
@@ -111,7 +111,7 @@ struct ActionRow: View {
     var body: some View {
         HStack(spacing: 8) {
             ActionButton(icon: "plus", label: "Add money")
-            ActionButton(icon: "arrow.left.arrow.right", label: "Move")
+            ActionButton(icon: "arrow.triangle.swap", label: "Move")
             ActionButton(icon: "building.columns", label: "Details")
             ActionButton(icon: "ellipsis", label: "More")
         }
