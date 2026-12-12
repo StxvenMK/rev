@@ -1,0 +1,61 @@
+name: screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  shots:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for simulator
+        run: |
+          xcodebuild \
+            -project RevolutClone.xcodeproj \
+            -scheme RevolutClone \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Boot iPhone XR simulator
+        run: |
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; d=json.load(sys.stdin); print(sorted([r['identifier'] for r in d['runtimes'] if r['isAvailable'] and 'iOS' in r['name']])[-1])")
+          echo "runtime: $RT"
+          xcrun simctl create "Revolut XR" com.apple.CoreSimulator.SimDeviceType.iPhone-XR "$RT" > udid.txt || \
+            xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin); print([v['udid'] for k,vs in d['devices'].items() for v in vs if 'iPhone' in v['name']][0])" > udid.txt
+          cat udid.txt
+          xcrun simctl boot $(cat udid.txt) || true
+          xcrun simctl bootstatus $(cat udid.txt) -b
+
+      - name: Capture screens
+        run: |
+          UDID=$(cat udid.txt)
+          APP="build/Build/Products/Release-iphonesimulator/RevolutClone.app"
+          xcrun simctl status_bar $UDID override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+          xcrun simctl install $UDID "$APP"
+          mkdir -p shots
+          for s in home invest payments crypto revpoints wallet analytics profile transactions; do
+            SIMCTL_CHILD_SCREEN=$s xcrun simctl launch --terminate-running-process $UDID com.steven.revolutclone
+            sleep 3
+            xcrun simctl io $UDID screenshot "shots/$s.png"
+          done
+          ls -lh shots
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots

@@ -3,7 +3,7 @@ import SwiftUI
 struct HomeView: View {
     private let account = MockData.account
     private let transactions = MockData.transactions
-    @State private var overlay: Overlay?
+    @State private var overlay: Overlay? = DebugLaunch.overlay
 
     var body: some View {
         ZStack(alignment: .bottom) {

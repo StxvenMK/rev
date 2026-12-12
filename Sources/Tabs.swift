@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct RootView: View {
-    @State private var tab: Tab = .home
+    @State private var tab: Tab = DebugLaunch.tab
 
     var body: some View {
         ZStack(alignment: .bottom) {
