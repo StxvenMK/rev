@@ -18,16 +18,16 @@ jobs:
       - name: Decode all asset catalogs
         run: |
           mkdir -p extract
-          ASSETUTIL=/Applications/Xcode.app/Contents/Developer/usr/bin/assetutil
-          n=0
+          ASSETUTIL=$(xcrun -f assetutil)
+          echo "assetutil: $ASSETUTIL"
+          "$ASSETUTIL" --version || true
           find Assets -name "Assets.car" | while read -r car; do
-            n=$((n+1))
             name=$(echo "$car" | sed 's#/#_#g')
             echo "--- decoding $car -> extract/$name.json"
             "$ASSETUTIL" --info "$car" > "extract/$name.json" 2>"extract/$name.err" || true
             if [ -s "extract/$name.err" ]; then echo "stderr:"; cat "extract/$name.err"; fi
+            echo "json bytes: $(wc -c < "extract/$name.json")"
           done
-          echo "catalogs processed: $n"
           ls -lh extract
 
       - name: Summarize named colors
