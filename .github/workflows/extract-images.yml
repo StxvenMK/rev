@@ -12,8 +12,20 @@ jobs:
 
       - name: Install cartool
         run: |
-          brew tap 0xxd0/tap || true
-          brew install cartool || brew install --HEAD 0xxd0/tap/cartool
+          set +e
+          brew tap 0xxd0/tap
+          brew trust 0xxd0/tap || true
+          brew install 0xxd0/tap/cartool
+          if ! command -v cartool >/dev/null 2>&1; then
+            echo "brew path failed, building from source"
+            git clone --depth 1 https://github.com/relux-works/cartools.git /tmp/cartools
+            cd /tmp/cartools
+            swift build -c release --product cartool
+            find .build -name cartool -type f -perm +111 | head -n 5
+            cp "$(find .build -name cartool -type f -perm +111 | head -n 1)" /usr/local/bin/cartool
+            chmod +x /usr/local/bin/cartool
+          fi
+          set -e
           which cartool
           cartool --help || true
 
