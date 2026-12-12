@@ -6,6 +6,19 @@ struct WalletCardItem: Identifiable {
     let subtitle: String
     let style: MiniCard.Style
     let frozen: Bool
+
+    var art: String? {
+        switch name {
+        case "Physical": return "card-physical"
+        case "YouTube Premium": return "card-youtube"
+        case "Real Debrid": return "card-realdebrid"
+        case "Aws": return "card-aws"
+        case "Guy": return "card-guy"
+        case "Tanatswa": return "card-tanatswa"
+        case "Ali": return "card-ali"
+        default: return nil
+        }
+    }
 }
 
 extension WalletCardItem {
@@ -106,19 +119,20 @@ struct WalletView: View {
             SheetBackground()
 
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 20) {
-                    SheetCloseButton(action: onClose)
-                    SheetTitle(text: "Wallet")
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack {
+                        SheetCloseButton(action: onClose)
+                        Spacer()
+                        Text("Wallet")
+                            .font(.aeonik(17, .bold))
+                            .foregroundStyle(.white)
+                        Spacer()
+                        Color.clear.frame(width: 44, height: 44)
+                    }
 
                     VStack(spacing: 0) {
-                        ForEach(Array(WalletCardItem.all.enumerated()), id: \.element.id) { index, item in
+                        ForEach(WalletCardItem.all) { item in
                             WalletRow(item: item)
-                            if index < WalletCardItem.all.count - 1 {
-                                Rectangle()
-                                    .fill(Color.white.opacity(0.04))
-                                    .frame(height: 1)
-                                    .padding(.leading, 84)
-                            }
                         }
                     }
                     .padding(.vertical, 6)
@@ -155,76 +169,54 @@ struct WalletRow: View {
     let item: WalletCardItem
 
     var body: some View {
-        HStack(spacing: 16) {
-            ZStack(alignment: .bottomLeading) {
-                MiniCard(style: item.style)
-                if item.frozen {
-                    Image(systemName: "snowflake")
-                        .font(.system(size: 7, weight: .black))
-                        .foregroundStyle(.white)
-                        .frame(width: 18, height: 18)
-                        .background(Circle().fill(Color(hex: "FF5449")))
-                        .offset(x: -4, y: 6)
+        HStack(spacing: 18) {
+            Group {
+                if let art = item.art {
+                    Image(art)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 56, height: 35)
+                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                } else {
+                    ZStack(alignment: .bottomLeading) {
+                        MiniCard(style: item.style)
+                        if item.frozen {
+                            Image(systemName: "snowflake")
+                                .font(.system(size: 7, weight: .black))
+                                .foregroundStyle(.white)
+                                .frame(width: 16, height: 16)
+                                .background(Circle().fill(Color(hex: "FF5449")))
+                                .offset(x: -3, y: 5)
+                        }
+                    }
+                    .frame(width: 56, height: 42)
                 }
             }
-            .frame(width: 52, height: 44)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
-                    .font(.aeonik(18, .bold))
+                    .font(.aeonik(17, .bold))
                     .foregroundStyle(.white)
                 Text(item.subtitle)
                     .font(.aeonik(14))
-                    .foregroundStyle(.white.opacity(0.66))
+                    .foregroundStyle(.white.opacity(0.6))
                     .lineLimit(1)
             }
 
             Spacer(minLength: 8)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 11)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
     }
 }
 
 struct ATMCard: View {
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            LinearGradient(
-                colors: [Color(hex: "2F5F45"), Color(hex: "274A3A"), Color(hex: "1B241F")],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-
-            HStack(spacing: 0) {
-                ForEach(0..<9, id: \.self) { i in
-                    Circle()
-                        .stroke(Color.white.opacity(0.10), lineWidth: 1)
-                        .frame(width: CGFloat(46 + (i % 4) * 26))
-                        .offset(x: CGFloat((i % 5) * 40) - 60, y: CGFloat((i / 3) * 34) - 70)
-                }
-            }
-            .clipped()
-            .allowsHitTesting(false)
-
-            HStack {
-                Text("Find ATMs nearby")
-                    .font(.aeonik(17, .bold))
-                    .foregroundStyle(.white)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(.white.opacity(0.9))
-            }
-            .padding(16)
-        }
-        .frame(maxWidth: .infinity)
-        .frame(height: 116)
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(alignment: .topLeading) {
-            Text("Hartfield")
-                .font(.system(size: 9, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.35))
-                .padding(12)
-        }
+        Image("WalletATM")
+            .resizable()
+            .scaledToFill()
+            .frame(maxWidth: .infinity)
+            .frame(height: 164)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }

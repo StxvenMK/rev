@@ -48,8 +48,8 @@ struct TopBar: View {
             Button(action: onProfile) {
                 Circle()
                     .fill(Theme.pill)
-                    .frame(width: 44, height: 44)
-                    .overlay(Text("SA").font(.aeonik(15, .bold)))
+                    .frame(width: 40, height: 40)
+                    .overlay(Text("SA").font(.aeonik(14, .bold)))
                     .overlay(alignment: .topTrailing) {
                         Circle()
                             .fill(Color(hex: "FF5449"))
@@ -66,20 +66,20 @@ struct TopBar: View {
                     .foregroundStyle(Theme.secondaryText)
                 Spacer()
             }
-            .font(.aeonik(16))
+            .font(.aeonik(15))
             .padding(.horizontal, 14)
-            .frame(height: 44)
+            .frame(height: 40)
             .background(Capsule().fill(Theme.pill))
             .overlay(Capsule().stroke(Color.white.opacity(0.06), lineWidth: 1))
 
             Button(action: onAnalytics) {
-                Circle().fill(Theme.pill).frame(width: 44, height: 44)
-                    .overlay(AssetIcon(name: "icn_24_bar_chart", size: 20))
+                Circle().fill(Theme.pill).frame(width: 40, height: 40)
+                    .overlay(AssetIcon(name: "icn_24_bar_chart", size: 19))
             }
             .buttonStyle(.plain)
             Button(action: onWallet) {
-                Circle().fill(Theme.pill).frame(width: 44, height: 44)
-                    .overlay(AssetIcon(name: "icn_24_credit_card", size: 20))
+                Circle().fill(Theme.pill).frame(width: 40, height: 40)
+                    .overlay(AssetIcon(name: "icn_24_credit_card", size: 19))
             }
             .buttonStyle(.plain)
         }
@@ -99,11 +99,11 @@ struct BalanceText: View {
     var body: some View {
         HStack(alignment: .lastTextBaseline, spacing: 0) {
             Text("£\(groupedPounds(pounds))")
-                .font(.aeonik(40, .bold))
+                .font(.aeonik(40, .black))
             Text(".")
-                .font(.aeonik(40, .bold))
+                .font(.aeonik(40, .black))
             Text(String(format: "%02d", pence))
-                .font(.aeonik(24, .bold))
+                .font(.aeonik(24, .black))
         }
         .foregroundStyle(.white)
         .minimumScaleFactor(0.6)
@@ -118,8 +118,8 @@ struct ActionButton: View {
     var body: some View {
         VStack(spacing: 8) {
             ZStack {
-                Circle().fill(Theme.pill).frame(width: 52, height: 52)
-                AssetIcon(name: icon, size: 22)
+                Circle().fill(Theme.pill).frame(width: 46, height: 46)
+                AssetIcon(name: icon, size: 20)
                     .foregroundStyle(.white)
             }
             Text(label)
@@ -162,9 +162,12 @@ struct PromoCard: View {
             }
             .padding(16)
 
-            CardArt()
-                .frame(width: 118, height: 92)
-                .offset(x: 30)
+            Image("PromoArt")
+                .resizable()
+                .scaledToFill()
+                .frame(width: 152, height: 104)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .offset(x: 22)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
@@ -229,10 +232,10 @@ struct TransactionRow: View {
             ZStack(alignment: .bottomTrailing) {
                 Circle()
                     .fill(transaction.avatarColor)
-                    .frame(width: 46, height: 46)
+                    .frame(width: 42, height: 42)
                     .overlay(
                         Text(transaction.initials)
-                            .font(.aeonik(15, .bold))
+                            .font(.aeonik(14, .bold))
                             .foregroundStyle(.white)
                     )
                 if let badge = transaction.badge {
@@ -250,7 +253,7 @@ struct TransactionRow: View {
                     .font(.aeonik(16, .bold))
                     .foregroundStyle(.white)
                 Text(transaction.subtitle)
-                    .font(.aeonik(12))
+                    .font(.aeonik(13))
                     .foregroundStyle(Theme.secondaryText)
                     .lineLimit(1)
             }
@@ -274,12 +277,6 @@ struct TransactionCard: View {
         VStack(spacing: 0) {
             ForEach(Array(transactions.enumerated()), id: \.element.id) { index, transaction in
                 TransactionRow(transaction: transaction)
-                if index < transactions.count - 1 {
-                    Rectangle()
-                        .fill(Color.white.opacity(0.05))
-                        .frame(height: 1)
-                        .padding(.leading, 76)
-                }
             }
 
             if let onSeeAll {
@@ -330,13 +327,13 @@ struct TabBar: View {
                 } label: {
                     VStack(spacing: 4) {
                         tabIcon(tab)
-                            .frame(height: 22)
+                            .frame(height: 20)
                         Text(tab.rawValue)
-                            .font(.aeonik(11, .medium))
+                            .font(.aeonik(10, .medium))
                     }
                     .foregroundStyle(selected == tab ? Color.white : Theme.secondaryText)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, 6)
                     .background {
                         if selected == tab {
                             Capsule().fill(Color.white.opacity(0.14))
@@ -356,6 +353,6 @@ struct TabBar: View {
 
     @ViewBuilder
     private func tabIcon(_ tab: Tab) -> some View {
-        AssetIcon(name: tab.asset, size: 22)
+        AssetIcon(name: tab.asset, size: 20)
     }
 }

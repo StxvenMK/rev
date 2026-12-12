@@ -31,6 +31,7 @@ struct HomeView: View {
                         }
                         Color.clear.frame(height: 100)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 16)
                 }
             }
