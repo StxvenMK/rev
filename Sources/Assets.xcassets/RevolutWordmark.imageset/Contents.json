@@ -1,15 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "revolut-wordmark.png",
+      "filename" : "revolut-wordmark@1x.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "revolut-wordmark@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
+      "filename" : "revolut-wordmark@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
