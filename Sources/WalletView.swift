@@ -23,6 +23,9 @@ struct WalletCardItem: Identifiable {
 
 extension WalletCardItem {
     static let all: [WalletCardItem] = [
+        .init(name: "Disposable", subtitle: "Regenerates details after each use", style: .disposable, frozen: false),
+        .init(name: "Revolut Pay", subtitle: "A secure 1-click checkout", style: .revolutPay, frozen: false),
+        .init(name: "New main", subtitle: "??5933, 09/31", style: .blue, frozen: false),
         .init(name: "Physical", subtitle: "••8631, 08/27", style: .pink, frozen: false),
         .init(name: "YouTube Premium", subtitle: "••3804, 05/27", style: .slate, frozen: false),
         .init(name: "Real Debrid", subtitle: "••8599, 12/29", style: .lime, frozen: false),
@@ -116,50 +119,43 @@ struct WalletView: View {
             SheetBackground()
 
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 14) {
-                    HStack {
-                        SheetCloseButton(action: onClose)
-                        Spacer()
-                        Text("Wallet")
-                            .font(.aeonik(17, .bold))
-                            .foregroundStyle(.white)
-                        Spacer()
-                        Color.clear.frame(width: 44, height: 44)
-                    }
+                VStack(alignment: .leading, spacing: 16) {
+                    SheetCloseButton(action: onClose)
+                    SheetTitle(text: "Wallet")
+                        .padding(.bottom, 2)
 
                     VStack(spacing: 0) {
                         ForEach(WalletCardItem.all) { item in
                             WalletRow(item: item)
                         }
                     }
-                    .padding(.top, 6)
+                    .padding(.vertical, 2)
+                    .background(
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .fill(Color.white.opacity(0.10))
+                    )
 
                     ATMCard()
-
-                    HStack {
-                        Spacer()
-                        Button {} label: {
-                            HStack(spacing: 8) {
-                                AssetIcon(name: "icn_24_plus", size: 18)
-                                Text("Add new")
-                                    .font(.aeonik(17, .bold))
-                            }
-                            .foregroundStyle(.black)
-                            .padding(.horizontal, 26)
-                            .frame(height: 52)
-                            .background(Capsule().fill(.white))
-                        }
-                        .buttonStyle(.plain)
-                        Spacer()
-                    }
-                    .padding(.top, 8)
-
-                    Color.clear.frame(height: 30)
+                    Color.clear.frame(height: 90)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 18)
+                .padding(.horizontal, 16)
                 .padding(.top, 8)
             }
+
+            Button {} label: {
+                HStack(spacing: 8) {
+                    AssetIcon(name: "icn_24_plus", size: 22)
+                    Text("Add new")
+                        .font(.aeonik(17, .medium))
+                }
+                .foregroundStyle(.black)
+                .padding(.horizontal, 24)
+                .frame(height: 52)
+                .background(Capsule().fill(.white))
+            }
+            .buttonStyle(.plain)
+            .padding(.bottom, 28)
         }
     }
 }
@@ -168,44 +164,45 @@ struct WalletRow: View {
     let item: WalletCardItem
 
     var body: some View {
-        HStack(spacing: 18) {
-            Group {
-                if let art = item.art {
-                    Image(art)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 56, height: 35)
-                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-                } else {
-                    ZStack(alignment: .bottomLeading) {
+        HStack(spacing: 16) {
+            ZStack(alignment: .bottomTrailing) {
+                Group {
+                    if let art = item.art {
+                        Image(art)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 56, height: 35)
+                            .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                    } else {
                         MiniCard(style: item.style)
-                        if item.frozen {
-                            Image(systemName: "snowflake")
-                                .font(.system(size: 7, weight: .black))
-                                .foregroundStyle(.white)
-                                .frame(width: 16, height: 16)
-                                .background(Circle().fill(Color(hex: "FF5449")))
-                                .offset(x: -3, y: 5)
-                        }
+                            .frame(width: 56, height: 35)
                     }
-                    .frame(width: 56, height: 42)
+                }
+                if item.frozen {
+                    Image(systemName: "snowflake")
+                        .font(.system(size: 9, weight: .black))
+                        .foregroundStyle(.black)
+                        .frame(width: 16, height: 16)
+                        .background(Circle().fill(Color(hex: "FF6068")))
+                        .offset(x: 2, y: 8)
                 }
             }
+            .frame(width: 56, height: 35)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
-                    .font(.aeonik(17, .bold))
+                    .font(.aeonik(17, .medium))
                     .foregroundStyle(.white)
                 Text(item.subtitle)
                     .font(.aeonik(14))
                     .foregroundStyle(.white.opacity(0.6))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.85)
             }
-
-            Spacer(minLength: 8)
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 7)
+        .padding(.horizontal, 16)
+        .frame(minHeight: 72)
     }
 }
 
