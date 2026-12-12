@@ -3,7 +3,7 @@ workflows:
     name: Build Unsigned IPA
     max_build_duration: 15
     instance_type: mac_mini_m2
-    caching:
+    cache:
       cache_paths:
         - $CM_BUILD_DIR/build
     triggering:
@@ -54,7 +54,7 @@ workflows:
     name: Build IPA + Simulator Screenshots
     max_build_duration: 20
     instance_type: mac_mini_m2
-    caching:
+    cache:
       cache_paths:
         - $CM_BUILD_DIR/build
     scripts:
@@ -124,7 +124,7 @@ workflows:
     name: Live Interactive Simulator (VNC)
     max_build_duration: 30
     instance_type: mac_mini_m2
-    caching:
+    cache:
       cache_paths:
         - $CM_BUILD_DIR/build
     scripts:
