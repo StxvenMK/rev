@@ -20,9 +20,13 @@ jobs:
             echo "brew path failed, building from source"
             git clone --depth 1 https://github.com/relux-works/cartools.git /tmp/cartools
             cd /tmp/cartools
-            swift build -c release --product cartool
-            find .build -name cartool -type f -perm +111 | head -n 5
-            cp "$(find .build -name cartool -type f -perm +111 | head -n 1)" /usr/local/bin/cartool
+            xcodebuild -project Cartools.xcodeproj -list
+            xcodebuild -project Cartools.xcodeproj -scheme cartool -configuration Release -derivedDataPath /tmp/cdbuild CODE_SIGNING_ALLOWED=NO build
+            if [ ! -f /tmp/cdbuild/Build/Products/Release/cartool ]; then
+              xcodebuild -project Cartools.xcodeproj -target cartool -configuration Release -derivedDataPath /tmp/cdbuild CODE_SIGNING_ALLOWED=NO build
+            fi
+            find /tmp/cdbuild/Build/Products -name cartool -type f | head -n 5
+            cp "$(find /tmp/cdbuild/Build/Products -name cartool -type f | head -n 1)" /usr/local/bin/cartool
             chmod +x /usr/local/bin/cartool
           fi
           set -e
