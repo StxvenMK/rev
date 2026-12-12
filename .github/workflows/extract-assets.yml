@@ -1,0 +1,105 @@
+name: extract-assets
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Decode all asset catalogs
+        run: |
+          mkdir -p extract
+          ASSETUTIL=/Applications/Xcode.app/Contents/Developer/usr/bin/assetutil
+          n=0
+          find Assets -name "Assets.car" | while read -r car; do
+            n=$((n+1))
+            name=$(echo "$car" | sed 's#/#_#g')
+            echo "--- decoding $car -> extract/$name.json"
+            "$ASSETUTIL" --info "$car" > "extract/$name.json" 2>"extract/$name.err" || true
+            if [ -s "extract/$name.err" ]; then echo "stderr:"; cat "extract/$name.err"; fi
+          done
+          echo "catalogs processed: $n"
+          ls -lh extract
+
+      - name: Summarize named colors
+        run: |
+          python3 - <<'PY'
+          import json, glob, os
+          for f in sorted(glob.glob('extract/*.json')):
+              try:
+                  data = json.load(open(f, encoding='utf-8', errors='replace'))
+              except Exception as e:
+                  print(f'{f}: parse error {e}'); continue
+              colors = []
+              names = []
+              for rend in data if isinstance(data, list) else []:
+                  nm = rend.get('Name') or rend.get('name')
+                  ext = rend.get('AssetType') or rend.get('RenditionType') or ''
+                  if nm:
+                      names.append(nm)
+                  if ext == 'Color' or 'Color' in str(rend.get('RenditionType','')):
+                      comps = rend.get('Components') or rend.get('ColorComponents') or rend.get('Color')
+                      colors.append((nm, comps))
+              print(f'===== {os.path.basename(f)} : {len(names)} renditions, {len(colors)} colors =====')
+              for nm, comps in colors[:400]:
+                  print(f'  {nm} -> {comps}')
+          PY
+
+      - name: Dump rendition names
+        run: |
+          python3 - <<'PY'
+          import json, glob, os, re
+          out = open('extract/names.txt','w',encoding='utf-8')
+          for f in sorted(glob.glob('extract/*.json')):
+              try:
+                  data = json.load(open(f, encoding='utf-8', errors='replace'))
+              except Exception:
+                  continue
+              out.write(f'\n===== {os.path.basename(f)} =====\n')
+              for rend in data if isinstance(data, list) else []:
+                  nm = rend.get('Name') or rend.get('name')
+                  if nm and not re.search(r'^[0-9A-Fa-f]{8}-', nm):
+                      out.write(nm + '\n')
+          out.close()
+          PY
+          wc -l extract/names.txt
+          head -n 150 extract/names.txt
+
+      - name: Fonts (family/style names)
+        run: |
+          pip3 install --quiet fonttools
+          python3 - <<'PY'
+          from fontTools.ttLib import TTFont
+          import glob, os
+          for f in sorted(glob.glob('Assets/fonts/*')):
+              try:
+                  t = TTFont(f, fontNumber=0)
+                  nm = t['name']
+                  def g(i):
+                      r = nm.getName(i, 3, 1, 0x409) or nm.getName(i, 1, 0, 0)
+                      return str(r) if r else ''
+                  print(f'{os.path.basename(f):40s} family="{g(1)}" subfamily="{g(2)}" full="{g(4)}" ps="{g(6)}"')
+              except Exception as e:
+                  print(f'{f}: {e}')
+          PY
+
+      - name: Package
+        run: |
+          cp -R Assets/fonts extract/fonts
+          zip -qr extract-assets.zip extract
+          ls -lh extract-assets.zip
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: extract-assets
+          path: extract-assets.zip
