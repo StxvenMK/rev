@@ -5,17 +5,18 @@ struct BackgroundGradient: View {
         ZStack {
             LinearGradient(
                 stops: [
-                    .init(color: Theme.bgTop, location: 0.00),
-                    .init(color: Theme.bgMid, location: 0.35),
-                    .init(color: Theme.bgBottom, location: 0.75),
-                    .init(color: Color(hex: "0E0D20"), location: 1.00)
+                    .init(color: Color(hex: "504EC6"), location: 0.00),
+                    .init(color: Color(hex: "2D2C8F"), location: 0.18),
+                    .init(color: Color(hex: "1D1E5B"), location: 0.42),
+                    .init(color: Color(hex: "1C1C40"), location: 0.75),
+                    .init(color: Color(hex: "191936"), location: 1.00)
                 ],
                 startPoint: .top,
                 endPoint: .bottom
             )
             RadialGradient(
-                colors: [Color(hex: "6A6FFF").opacity(0.50), .clear],
-                center: UnitPoint(x: 0.5, y: 0.17),
+                colors: [Color(hex: "5654CC").opacity(0.35), .clear],
+                center: UnitPoint(x: 0.5, y: 0.12),
                 startRadius: 0,
                 endRadius: 300
             )

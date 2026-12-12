@@ -1,18 +1,18 @@
 import SwiftUI
 
 enum Theme {
-    static let bgTop = Color(hex: "4A50E6")
-    static let bgMid = Color(hex: "2E2C8A")
-    static let bgBottom = Color(hex: "121128")
+    static let bgTop = Color(hex: "504EC6")
+    static let bgMid = Color(hex: "2D2C8F")
+    static let bgBottom = Color(hex: "1C1C40")
 
     static let primaryText = Color.white
     static let secondaryText = Color.white.opacity(0.62)
 
-    static let card = Color.white.opacity(0.055)
-    static let cardStroke = Color.white.opacity(0.06)
+    static let card = Color(hex: "212141")
+    static let cardStroke = Color.white.opacity(0.05)
     static let pill = Color.white.opacity(0.10)
 
-    static let tabBar = Color(hex: "1A1935").opacity(0.72)
+    static let tabBar = Color(hex: "30304C").opacity(0.72)
 
     static let positive = Color(hex: "4CD787")
     static let negative = Color(hex: "FF6B6B")
