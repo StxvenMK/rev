@@ -309,7 +309,7 @@ enum Tab: String, CaseIterable {
 }
 
 struct TabBar: View {
-    @State private var selected: Tab = .home
+    @Binding var selected: Tab
 
     var body: some View {
         HStack(spacing: 0) {

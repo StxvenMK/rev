@@ -33,10 +33,6 @@ struct HomeView: View {
                     .padding(.horizontal, 16)
                 }
             }
-
-            TabBar()
-                .padding(.horizontal, 16)
-                .padding(.bottom, 4)
         }
         .fullScreenCover(item: $overlay) { screen in
             switch screen {

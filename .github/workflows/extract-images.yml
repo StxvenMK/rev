@@ -10,28 +10,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install cartool
+      - name: Build patched cartool
         run: |
-          set +e
-          brew tap 0xxd0/tap
-          brew trust 0xxd0/tap || true
-          brew install 0xxd0/tap/cartool
-          if ! command -v cartool >/dev/null 2>&1; then
-            echo "brew path failed, building from source"
-            git clone --depth 1 https://github.com/relux-works/cartools.git /tmp/cartools
-            cd /tmp/cartools
-            xcodebuild -project Cartools.xcodeproj -list
-            xcodebuild -project Cartools.xcodeproj -scheme cartool -configuration Release -derivedDataPath /tmp/cdbuild CODE_SIGNING_ALLOWED=NO build
-            if [ ! -f /tmp/cdbuild/Build/Products/Release/cartool ]; then
-              xcodebuild -project Cartools.xcodeproj -target cartool -configuration Release -derivedDataPath /tmp/cdbuild CODE_SIGNING_ALLOWED=NO build
-            fi
-            find /tmp/cdbuild/Build/Products -name cartool -type f | head -n 5
-            cp "$(find /tmp/cdbuild/Build/Products -name cartool -type f | head -n 1)" /usr/local/bin/cartool
-            chmod +x /usr/local/bin/cartool
-          fi
-          set -e
-          which cartool
-          cartool --help || true
+          set -eux pipefail
+          git clone --depth 1 https://github.com/relux-works/cartools.git /tmp/cartools
+          cd /tmp/cartools
+          python3 - <<'PY'
+          import re
+          p = 'cartooldt/Rendition.swift'
+          s = open(p).read()
+          s = re.sub(r'(var fileName: String \{\s*)(internalRendition\.name\(\))', r'\1\2 ?? ""', s)
+          s = re.sub(r'(var internalName: String \{\s*)(internalRendition\.internalName)', r'\1\2 ?? ""', s)
+          s = re.sub(r'(var renditionClass: String \{\s*)(internalRendition\.className)', r'\1(\2 ?? "")', s)
+          open(p, 'w').write(s)
+
+          p = 'cartooldt/CarReader.swift'
+          s = open(p).read()
+          s = s.replace('try !isPro(self.car),', 'true,')
+          s = s.replace('let count = catalog.allImageNames()?.count,\n            count != 0',
+                        'let count = catalog.allImageNames()?.count ?? 0,\n            count >= 0')
+          s = s.replace('            return T(rendition, name ?? "")\n',
+                        '            let r = T(rendition, name ?? "")\n            return r.fileName.isEmpty ? nil : r\n')
+          open(p, 'w').write(s)
+          print("patched")
+          PY
+          xcodebuild -project Cartools.xcodeproj -scheme cartool -configuration Release -derivedDataPath /tmp/cdbuild CODE_SIGNING_ALLOWED=NO build
+          cp /tmp/cdbuild/Build/Products/Release/cartool /usr/local/bin/cartool
+          chmod +x /usr/local/bin/cartool
+          cartool --help
 
       - name: Extract every car
         run: |
@@ -40,8 +46,9 @@ jobs:
             name=$(echo "$car" | sed 's#Assets/##; s#/#_#g; s#\.car$##')
             mkdir -p "raw/$name"
             echo "=== $car -> raw/$name ==="
-            cartool "$car" "raw/$name" || echo "FAILED: $car"
+            cartool "$car" "raw/$name" 2>&1 || echo "FAILED: $car"
             echo "files: $(find "raw/$name" -type f | wc -l)"
+            find "raw/$name" -type f | head -n 5
           done
           du -sh raw || true
 
@@ -50,12 +57,14 @@ jobs:
           mkdir -p keep
           find raw -type f \( -iname '*.png' -o -iname '*.pdf' -o -iname '*.jpg' \) | while read -r f; do
             base=$(basename "$f")
-            if echo "$base" | grep -qiE 'card|appicon|avatar|reward|promo|logo|confetti|esim|globe|map|trophy|gift'; then
-              d="keep/$(echo "$f" | sed 's#raw/##; s#/#__#g; s#__[^_]*$##')"
+            if echo "$base" | grep -qiE 'card|appicon|avatar|reward|promo|logo|confetti|esim|globe|map|trophy|gift|revolut'; then
+              rel=${f#raw/}
+              d="keep/${rel%/*}"
               mkdir -p "$d"
               cp "$f" "$d/"
             fi
           done
+          echo "=== all pngs: $(find raw -iname '*.png' | wc -l) ==="
           echo "=== kept files: $(find keep -type f | wc -l) ==="
           du -sh keep || true
           find raw -type f | sed 's#.*/##' | sort -u > all-names.txt
