@@ -139,26 +139,31 @@ struct WalletView: View {
                     )
 
                     ATMCard()
-                    Color.clear.frame(height: 90)
+
+                    HStack {
+                        Spacer()
+                        Button {} label: {
+                            HStack(spacing: 8) {
+                                AssetIcon(name: "icn_24_plus", size: 22)
+                                Text("Add new")
+                                    .font(.aeonik(17, .medium))
+                            }
+                            .foregroundStyle(.black)
+                            .padding(.horizontal, 24)
+                            .frame(height: 52)
+                            .background(Capsule().fill(.white))
+                        }
+                        .buttonStyle(.plain)
+                        Spacer()
+                    }
+                    .padding(.top, 20)
+
+                    Color.clear.frame(height: 34)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
             }
-
-            Button {} label: {
-                HStack(spacing: 8) {
-                    AssetIcon(name: "icn_24_plus", size: 22)
-                    Text("Add new")
-                        .font(.aeonik(17, .medium))
-                }
-                .foregroundStyle(.black)
-                .padding(.horizontal, 24)
-                .frame(height: 52)
-                .background(Capsule().fill(.white))
-            }
-            .buttonStyle(.plain)
-            .padding(.bottom, 28)
         }
     }
 }
