@@ -119,3 +119,43 @@ workflows:
     artifacts:
       - RevolutClone.ipa
       - shots.zip
+
+  revolut-clone-live-sim:
+    name: Live Interactive Simulator (VNC)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    caching:
+      cache_paths:
+        - $CM_BUILD_DIR/build
+    scripts:
+      - name: Build & Launch App in Simulator Window
+        script: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            curl -sL https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip -o /tmp/xcodegen.zip
+            unzip -qo /tmp/xcodegen.zip -d /tmp/xcodegen
+            /tmp/xcodegen/xcodegen/bin/xcodegen generate
+          else
+            xcodegen generate
+          fi
+          xcodebuild \
+            -project RevolutClone.xcodeproj \
+            -scheme RevolutClone \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            -quiet \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; d=json.load(sys.stdin); print(sorted([r['identifier'] for r in d['runtimes'] if r['isAvailable'] and 'iOS' in r['name']])[-1])")
+          xcrun simctl create "Revolut XR" com.apple.CoreSimulator.SimDeviceType.iPhone-XR "$RT" > udid.txt || \
+            xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin); print([v['udid'] for k,vs in d['devices'].items() for v in vs if 'iPhone' in v['name']][0])" > udid.txt
+          UDID=$(cat udid.txt)
+          xcrun simctl boot $UDID || true
+          open -a Simulator --args -CurrentDeviceUDID $UDID
+          xcrun simctl bootstatus $UDID -b
+          APP="build/Build/Products/Release-iphonesimulator/RevolutClone.app"
+          xcrun simctl install $UDID "$APP"
+          xcrun simctl launch $UDID com.steven.revolutclone
+          echo "Simulator is now live on the Mac desktop! Connect via VNC from the Codemagic build page."
+          sleep 1200
