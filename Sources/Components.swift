@@ -178,9 +178,11 @@ struct CardArt: View {
                 .frame(width: 66, height: 42)
                 .rotationEffect(.degrees(-6))
                 .overlay(alignment: .topTrailing) {
-                    Text("Revolut")
-                        .font(.aeonik(6, .bold))
-                        .foregroundStyle(.white.opacity(0.8))
+                    Image("RevolutWordmark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 26)
+                        .foregroundStyle(.white.opacity(0.9))
                         .padding(6)
                 }
                 .offset(x: -6, y: 6)
