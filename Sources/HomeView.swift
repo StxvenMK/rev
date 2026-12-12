@@ -37,7 +37,7 @@ struct HomeView: View {
     private var balanceSection: some View {
         VStack(spacing: 12) {
             Text("\(account.name) · \(account.currency)")
-                .font(.system(size: 15))
+                .font(.aeonik(15))
                 .foregroundStyle(Theme.secondaryText)
 
             BalanceText(amount: account.balance)
@@ -47,13 +47,13 @@ struct HomeView: View {
                     .font(.system(size: 13))
                     .foregroundStyle(Theme.secondaryText)
                 Text(account.iban)
-                    .font(.system(size: 14))
+                    .font(.aeonik(14))
                     .foregroundStyle(Theme.secondaryText)
             }
 
             Button {} label: {
                 Text("Accounts")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.aeonik(15, .bold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 9)

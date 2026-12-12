@@ -14,8 +14,33 @@ enum Theme {
 
     static let tabBar = Color(hex: "30304C").opacity(0.72)
 
-    static let positive = Color(hex: "4CD787")
-    static let negative = Color(hex: "FF6B6B")
+    static let positive = Color(hex: "1AC097")
+    static let negative = Color(hex: "FF5363")
+
+    static let systemBackground = Color(hex: "000000")
+    static let elevatedBackground = Color(hex: "111112")
+    static let foreground = Color(hex: "F4F4F4")
+    static let hairline = Color.white.opacity(0.14)
+    static let success = Color(hex: "1AC097")
+    static let danger = Color(hex: "FF5363")
+}
+
+enum AeonikWeight {
+    case medium, bold, black
+
+    var postScriptName: String {
+        switch self {
+        case .medium: return "AeonikProRevolut-Medium"
+        case .bold: return "AeonikProRevolut-Bold"
+        case .black: return "AeonikProRevolut-Black"
+        }
+    }
+}
+
+extension Font {
+    static func aeonik(_ size: CGFloat, _ weight: AeonikWeight = .medium) -> Font {
+        .custom(weight.postScriptName, size: size, relativeTo: .body)
+    }
 }
 
 extension Color {

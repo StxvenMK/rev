@@ -33,5 +33,9 @@ targets:
         UILaunchScreen: {}
         UIUserInterfaceStyle: Dark
         UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIAppFonts:
+          - AeonikProRevolut-Medium.otf
+          - AeonikProRevolut-Bold.otf
+          - AeonikProRevolut-Black.otf
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

@@ -31,7 +31,7 @@ struct TopBar: View {
             Circle()
                 .fill(Theme.pill)
                 .frame(width: 44, height: 44)
-                .overlay(Text("SA").font(.system(size: 15, weight: .semibold)))
+                .overlay(Text("SA").font(.aeonik(15, .bold)))
                 .overlay(alignment: .topTrailing) {
                     Circle()
                         .fill(Color(hex: "FF5449"))
@@ -46,7 +46,7 @@ struct TopBar: View {
                     .foregroundStyle(Theme.secondaryText)
                 Spacer()
             }
-            .font(.system(size: 16))
+            .font(.aeonik(16))
             .padding(.horizontal, 14)
             .frame(height: 44)
             .background(Capsule().fill(Theme.pill))
@@ -73,11 +73,11 @@ struct BalanceText: View {
     var body: some View {
         HStack(alignment: .lastTextBaseline, spacing: 0) {
             Text("£\(groupedPounds(pounds))")
-                .font(.system(size: 56, weight: .bold))
+                .font(.aeonik(56, .bold))
             Text(".")
-                .font(.system(size: 56, weight: .bold))
+                .font(.aeonik(56, .bold))
             Text(String(format: "%02d", pence))
-                .font(.system(size: 34, weight: .bold))
+                .font(.aeonik(34, .bold))
         }
         .foregroundStyle(.white)
         .minimumScaleFactor(0.6)
@@ -98,7 +98,7 @@ struct ActionButton: View {
                     .foregroundStyle(.white)
             }
             Text(label)
-                .font(.system(size: 13))
+                .font(.aeonik(13))
                 .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -127,10 +127,10 @@ struct PromoCard: View {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(title)
-                        .font(.system(size: 17, weight: .semibold))
+                        .font(.aeonik(17, .bold))
                         .foregroundStyle(.white)
                     Text(subtitle)
-                        .font(.system(size: 13))
+                        .font(.aeonik(13))
                         .foregroundStyle(Theme.secondaryText)
                 }
                 Spacer(minLength: 96)
@@ -170,7 +170,7 @@ struct CardArt: View {
                 .rotationEffect(.degrees(-6))
                 .overlay(alignment: .topTrailing) {
                     Text("Revolut")
-                        .font(.system(size: 6, weight: .bold))
+                        .font(.aeonik(6, .bold))
                         .foregroundStyle(.white.opacity(0.8))
                         .padding(6)
                 }
@@ -205,7 +205,7 @@ struct TransactionRow: View {
                     .frame(width: 46, height: 46)
                     .overlay(
                         Text(transaction.initials)
-                            .font(.system(size: 15, weight: .semibold))
+                            .font(.aeonik(15, .bold))
                             .foregroundStyle(.white)
                     )
                 if let badge = transaction.badge {
@@ -220,10 +220,10 @@ struct TransactionRow: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(transaction.name)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.aeonik(16, .bold))
                     .foregroundStyle(.white)
                 Text(transaction.subtitle)
-                    .font(.system(size: 12))
+                    .font(.aeonik(12))
                     .foregroundStyle(Theme.secondaryText)
                     .lineLimit(1)
             }
@@ -231,7 +231,7 @@ struct TransactionRow: View {
             Spacer(minLength: 8)
 
             Text(transaction.amount)
-                .font(.system(size: 16, weight: .semibold))
+                .font(.aeonik(16, .bold))
                 .foregroundStyle(.white)
         }
         .padding(.horizontal, 16)
@@ -297,7 +297,7 @@ struct TabBar: View {
                         tabIcon(tab)
                             .frame(height: 22)
                         Text(tab.rawValue)
-                            .font(.system(size: 11, weight: .medium))
+                            .font(.aeonik(11, .medium))
                     }
                     .foregroundStyle(selected == tab ? Color.white : Theme.secondaryText)
                     .frame(maxWidth: .infinity)
@@ -323,7 +323,7 @@ struct TabBar: View {
     private func tabIcon(_ tab: Tab) -> some View {
         if let letter = tab.letter {
             Text(letter)
-                .font(.system(size: 20, weight: .bold))
+                .font(.aeonik(20, .black))
         } else {
             Image(systemName: tab.symbol)
                 .font(.system(size: 18, weight: .semibold))
