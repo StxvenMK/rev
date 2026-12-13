@@ -116,7 +116,7 @@ struct WalletView: View {
             SheetBackground()
 
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 12) {
                     HStack {
                         SheetCloseButton(action: onClose)
                         Spacer()
@@ -156,13 +156,13 @@ struct WalletView: View {
                         .buttonStyle(.plain)
                         Spacer()
                     }
-                    .padding(.top, 20)
+                    .padding(.top, 16)
 
-                    Color.clear.frame(height: 34)
+                    Color.clear.frame(height: 20)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
-                .padding(.top, 8)
+                .padding(.top, 4)
             }
         }
     }
