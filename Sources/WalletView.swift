@@ -101,10 +101,12 @@ struct MiniCard: View {
                             Circle().fill(Color(hex: "EB001B")).frame(width: 9, height: 9)
                         }
                     default:
-                        Text("VISA")
-                            .font(.system(size: 6, weight: .heavy, design: .serif))
-                            .italic()
+                        Image("VisaMark")
+                            .resizable()
+                            .renderingMode(.template)
+                            .scaledToFit()
                             .foregroundStyle(style == .lime ? Color.black : Color.white)
+                            .frame(width: 18)
                     }
                 }
                 .padding(.trailing, 5)
