@@ -33,11 +33,11 @@ enum Theme {
 }
 
 enum AeonikWeight {
-    case medium, bold, black
+    case regular, medium, bold, black
 
     var postScriptName: String {
         switch self {
-        case .medium: return "AeonikProRevolut-Medium"
+        case .regular, .medium: return "AeonikProRevolut-Medium"
         case .bold: return "AeonikProRevolut-Bold"
         case .black: return "AeonikProRevolut-Black"
         }
