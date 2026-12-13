@@ -21,20 +21,7 @@ struct HomeView: View {
                         balanceSection
                         ActionRow()
                             .padding(.top, 18)
-                        GeometryReader { geo in
-                            HStack(spacing: 12) {
-                                PromoCard(
-                                    title: "Refer a friend, earn £80",
-                                    subtitle: "And £20 when they start saving. Until 3 January. T&Cs apply"
-                                )
-                                .frame(width: geo.size.width - 48)
-                                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                    .fill(Theme.card)
-                                    .frame(width: 60)
-                            }
-                        }
-                        .frame(height: 118)
-                        PageDots(count: 4, active: 0)
+                        PromoDeck()
                         TransactionCard(transactions: transactions) {
                             overlay = .transactions
                         }
@@ -88,6 +75,47 @@ struct HomeView: View {
             .padding(.top, 26)
         }
         .padding(.top, 30)
+    }
+}
+
+struct PromoDeck: View {
+    @State private var page = 0
+
+    private let promos: [(title: String, subtitle: String, art: String?, symbol: String?, tint: [String])] = [
+        ("Refer a friend, earn £80",
+         "And £20 when they start saving. Until 3 January. T&Cs apply",
+         "PromoArt", nil, ["565674", "2B2B4A"]),
+        ("Get up to 65% off Stays",
+         "If you book by 31/12/2026 and travel before 31/12/2026. T&Cs apply",
+         nil, "suitcase.rolling", ["86868F", "43434C"]),
+        ("Your Premium free trial",
+         "Upgrade by 14/12/2026 for 2 months of free Premium. T&Cs apply",
+         nil, "creditcard", ["6F7A63", "333A2F"]),
+        ("Pay friends, fast",
+         "Transfer money as easily as sending a text. T&Cs apply.",
+         nil, "message", ["3A3A66", "17172B"])
+    ]
+
+    var body: some View {
+        VStack(spacing: 12) {
+            TabView(selection: $page) {
+                ForEach(Array(promos.enumerated()), id: \.offset) { offset, promo in
+                    PromoCard(
+                        title: promo.title,
+                        subtitle: promo.subtitle,
+                        art: promo.art,
+                        symbol: promo.symbol,
+                        symbolTint: promo.tint
+                    )
+                    .padding(.horizontal, 18)
+                    .tag(offset)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .frame(height: 134)
+
+            PageDots(count: promos.count, active: page)
+        }
     }
 }
 

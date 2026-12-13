@@ -146,17 +146,20 @@ struct ActionRow: View {
 struct PromoCard: View {
     let title: String
     let subtitle: String
+    var art: String? = "PromoArt"
+    var symbol: String? = nil
+    var symbolTint: [String] = ["565674", "2B2B4A"]
 
     var body: some View {
         ZStack(alignment: .trailing) {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(title)
-                        .font(.aeonik(16, .bold))
+                        .font(.aeonik(17, .bold))
                         .foregroundStyle(.white)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(subtitle)
-                        .font(.aeonik(12.5))
+                        .font(.aeonik(14))
                         .foregroundStyle(Theme.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -165,14 +168,28 @@ struct PromoCard: View {
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, 16)
+            .padding(.vertical, 14)
 
-            Image("PromoArt")
-                .resizable()
-                .scaledToFill()
-                .frame(width: 132, height: 100)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .offset(x: 20)
+            Group {
+                if let art {
+                    Image(art)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    ZStack {
+                        LinearGradient(colors: symbolTint.map { Color(hex: $0) },
+                                       startPoint: .topLeading, endPoint: .bottomTrailing)
+                        if let symbol {
+                            Image(systemName: symbol)
+                                .font(.system(size: 34, weight: .regular))
+                                .foregroundStyle(.white.opacity(0.9))
+                        }
+                    }
+                }
+            }
+            .frame(width: 132, height: 96)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .offset(x: 20)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
