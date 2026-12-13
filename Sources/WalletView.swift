@@ -25,13 +25,13 @@ extension WalletCardItem {
     static let all: [WalletCardItem] = [
         .init(name: "Disposable", subtitle: "Regenerates details after each use", style: .disposable, frozen: false),
         .init(name: "Revolut Pay", subtitle: "A secure 1-click checkout", style: .revolutPay, frozen: false),
-        .init(name: "Physical", subtitle: "••8631, 08/27", style: .pink, frozen: false),
-        .init(name: "YouTube Premium", subtitle: "••3804, 05/27", style: .slate, frozen: false),
-        .init(name: "Real Debrid", subtitle: "••8599, 12/29", style: .lime, frozen: false),
-        .init(name: "Aws", subtitle: "••7056, 05/30", style: .slate, frozen: false),
+        .init(name: "Physical", subtitle: "··8631, 08/27", style: .pink, frozen: false),
+        .init(name: "YouTube Premium", subtitle: "··3804, 05/27", style: .slate, frozen: false),
+        .init(name: "Real Debrid", subtitle: "··8599, 12/29", style: .lime, frozen: false),
+        .init(name: "Aws", subtitle: "··7056, 05/30", style: .slate, frozen: false),
         .init(name: "Guy", subtitle: "Card is frozen", style: .indigo, frozen: true),
         .init(name: "Tanatswa", subtitle: "Card is frozen", style: .dark, frozen: true),
-        .init(name: "Ali", subtitle: "••6141, 10/31", style: .blue, frozen: false)
+        .init(name: "Ali", subtitle: "··6141, 10/31", style: .blue, frozen: false)
     ]
 }
 
@@ -68,17 +68,23 @@ struct MiniCard: View {
                 .fill(LinearGradient(colors: gradient, startPoint: .topLeading, endPoint: .bottomTrailing))
 
             if style == .revolutPay {
-                Text("R Pay")
-                    .font(.aeonik(13, .black))
-                    .foregroundStyle(.black)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                    .padding(.leading, 8)
+                HStack(alignment: .firstTextBaseline, spacing: 2) {
+                    Text("R")
+                        .font(.aeonik(14, .black))
+                    Text("Pay")
+                        .font(.aeonik(9, .regular))
+                }
+                .foregroundStyle(.black)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .padding(.leading, 8)
             } else {
-                Text("R")
-                    .font(.aeonik(11, .black))
-                    .foregroundStyle(.white.opacity(0.92))
-                    .padding(.top, 4)
-                    .padding(.trailing, 6)
+                if style != .disposable {
+                    Text("R")
+                        .font(.aeonik(11, .black))
+                        .foregroundStyle(.white.opacity(0.92))
+                        .padding(.top, 4)
+                        .padding(.trailing, 6)
+                }
             }
 
             if style != .revolutPay {
@@ -101,7 +107,7 @@ struct MiniCard: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
             }
         }
-        .frame(width: 52, height: 36)
+        .frame(width: 60, height: 40)
         .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 6, style: .continuous)
@@ -134,24 +140,31 @@ struct WalletView: View {
                     )
 
                     ATMCard()
-                    Color.clear.frame(height: 96)
+
+                    HStack {
+                        Spacer()
+                        Button {} label: {
+                            HStack(spacing: 8) {
+                                AssetIcon(name: "icn_24_plus", size: 22)
+                                Text("Add new")
+                                    .font(.aeonik(17, .medium))
+                            }
+                            .foregroundStyle(.black)
+                            .padding(.horizontal, 24)
+                            .frame(height: 52)
+                            .background(Capsule().fill(.white))
+                        }
+                        .buttonStyle(.plain)
+                        Spacer()
+                    }
+                    .padding(.top, 16)
+
+                    Color.clear.frame(height: 20)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.top, 4)
             }
-
-            Button {} label: {
-                Image(systemName: "plus")
-                    .font(.system(size: 24, weight: .semibold))
-                    .foregroundStyle(.black)
-                    .frame(width: 56, height: 56)
-                    .background(Circle().fill(.white))
-            }
-            .buttonStyle(.plain)
-            .padding(.trailing, 20)
-            .padding(.bottom, 12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
         }
     }
 }
@@ -167,11 +180,11 @@ struct WalletRow: View {
                         Image(art)
                             .resizable()
                             .scaledToFill()
-                            .frame(width: 56, height: 35)
+                            .frame(width: 62, height: 41)
                             .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
                     } else {
                         MiniCard(style: item.style)
-                            .frame(width: 56, height: 35)
+                            .frame(width: 62, height: 41)
                     }
                 }
                 if item.frozen {
@@ -183,14 +196,14 @@ struct WalletRow: View {
                         .offset(x: 2, y: 8)
                 }
             }
-            .frame(width: 56, height: 35)
+            .frame(width: 62, height: 41)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
                     .font(.aeonik(17, .medium))
                     .foregroundStyle(.white)
                 Text(item.subtitle)
-                    .font(.aeonik(14))
+                    .font(.aeonik(14, .regular))
                     .foregroundStyle(.white.opacity(0.6))
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
