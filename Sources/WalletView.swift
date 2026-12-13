@@ -25,6 +25,7 @@ extension WalletCardItem {
     static let all: [WalletCardItem] = [
         .init(name: "Disposable", subtitle: "Regenerates details after each use", style: .disposable, frozen: false),
         .init(name: "Revolut Pay", subtitle: "A secure 1-click checkout", style: .revolutPay, frozen: false),
+        .init(name: "New main", subtitle: "··5933, 09/31", style: .blue, frozen: false),
         .init(name: "Physical", subtitle: "··8631, 08/27", style: .pink, frozen: false),
         .init(name: "YouTube Premium", subtitle: "··3804, 05/27", style: .slate, frozen: false),
         .init(name: "Real Debrid", subtitle: "··8599, 12/29", style: .lime, frozen: false),
@@ -74,12 +75,13 @@ struct MiniCard: View {
                         .renderingMode(.template)
                         .scaledToFit()
                         .foregroundStyle(.black)
-                        .frame(height: 26)
+                        .frame(height: 18)
                     Text("Pay")
-                        .font(.aeonik(12, .regular))
+                        .font(.aeonik(13, .regular))
                         .foregroundStyle(.black)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .padding(.leading, 7)
             } else {
                 if style != .disposable {
                     Text("R")
@@ -138,8 +140,8 @@ struct WalletView: View {
                     }
                     .padding(.vertical, 2)
                     .background(
-                        RoundedRectangle(cornerRadius: 24, style: .continuous)
-                            .fill(Color.white.opacity(0.10))
+                        RoundedRectangle(cornerRadius: 28, style: .continuous)
+                            .fill(Color.white.opacity(0.09))
                     )
 
                     ATMCard()
@@ -210,8 +212,8 @@ struct WalletRow: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 16)
-        .frame(minHeight: 72)
+        .padding(.horizontal, 12)
+        .frame(minHeight: 80)
     }
 }
 
