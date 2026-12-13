@@ -23,6 +23,8 @@ struct WalletCardItem: Identifiable {
 
 extension WalletCardItem {
     static let all: [WalletCardItem] = [
+        .init(name: "Disposable", subtitle: "Regenerates details after each use", style: .disposable, frozen: false),
+        .init(name: "Revolut Pay", subtitle: "A secure 1-click checkout", style: .revolutPay, frozen: false),
         .init(name: "Physical", subtitle: "••8631, 08/27", style: .pink, frozen: false),
         .init(name: "YouTube Premium", subtitle: "••3804, 05/27", style: .slate, frozen: false),
         .init(name: "Real Debrid", subtitle: "••8599, 12/29", style: .lime, frozen: false),
@@ -117,15 +119,8 @@ struct WalletView: View {
 
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 12) {
-                    HStack {
-                        SheetCloseButton(action: onClose)
-                        Spacer()
-                        Text("Wallet")
-                            .font(.aeonik(17, .bold))
-                            .foregroundStyle(.white)
-                        Spacer()
-                        Color.clear.frame(width: 44, height: 44)
-                    }
+                    SheetCloseButton(action: onClose)
+                    SheetTitle(text: "Wallet")
 
                     VStack(spacing: 0) {
                         ForEach(WalletCardItem.all) { item in
@@ -139,31 +134,24 @@ struct WalletView: View {
                     )
 
                     ATMCard()
-
-                    HStack {
-                        Spacer()
-                        Button {} label: {
-                            HStack(spacing: 8) {
-                                AssetIcon(name: "icn_24_plus", size: 22)
-                                Text("Add new")
-                                    .font(.aeonik(17, .medium))
-                            }
-                            .foregroundStyle(.black)
-                            .padding(.horizontal, 24)
-                            .frame(height: 52)
-                            .background(Capsule().fill(.white))
-                        }
-                        .buttonStyle(.plain)
-                        Spacer()
-                    }
-                    .padding(.top, 16)
-
-                    Color.clear.frame(height: 20)
+                    Color.clear.frame(height: 96)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.top, 4)
             }
+
+            Button {} label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 24, weight: .semibold))
+                    .foregroundStyle(.black)
+                    .frame(width: 56, height: 56)
+                    .background(Circle().fill(.white))
+            }
+            .buttonStyle(.plain)
+            .padding(.trailing, 20)
+            .padding(.bottom, 12)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
         }
     }
 }
