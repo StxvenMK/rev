@@ -164,7 +164,7 @@ struct PromoCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.leading, 16)
-                .padding(.trailing, 118)
+                .padding(.trailing, 148)
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -187,11 +187,12 @@ struct PromoCard: View {
                     }
                 }
             }
-            .frame(width: 132, height: 96)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .offset(x: 20)
+            .frame(width: 150)
+            .frame(maxHeight: .infinity)
+            .clipped()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(height: 118)
         .cardStyle()
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(alignment: .topTrailing) {
@@ -376,6 +377,14 @@ struct TabBar: View {
 
     @ViewBuilder
     private func tabIcon(_ tab: Tab) -> some View {
-        AssetIcon(name: tab.asset, size: 20)
+        if tab == .home {
+            Image("RevolutR")
+                .resizable()
+                .renderingMode(.template)
+                .scaledToFit()
+                .frame(height: 19)
+        } else {
+            AssetIcon(name: tab.asset, size: 20)
+        }
     }
 }

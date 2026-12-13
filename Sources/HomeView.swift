@@ -98,8 +98,8 @@ struct PromoDeck: View {
     ]
 
     var body: some View {
-        VStack(spacing: 10) {
-            pager.frame(height: 126)
+        VStack(spacing: 16) {
+            pager.frame(height: 118)
             PageDots(count: promos.count, active: page)
         }
     }
