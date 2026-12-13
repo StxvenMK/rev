@@ -47,21 +47,21 @@ struct HomeView: View {
     }
 
     private var balanceSection: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 4) {
             Text("\(account.name) · \(account.currency)")
                 .font(.aeonik(15))
-                .foregroundStyle(Color.white.opacity(0.80))
+                .foregroundStyle(.white)
 
             BalanceText(amount: account.balance)
 
             HStack(spacing: 6) {
                 Image(systemName: "building.columns")
-                    .font(.system(size: 13))
-                    .foregroundStyle(Color.white.opacity(0.94))
+                    .font(.system(size: 14))
+                    .foregroundStyle(.white)
                 Text(account.iban)
                     .font(.aeonik(15, .medium))
                     .tracking(-0.3)
-                    .foregroundStyle(Color.white.opacity(0.94))
+                    .foregroundStyle(.white)
             }
 
             Button { overlay = .wallet } label: {
@@ -73,9 +73,9 @@ struct HomeView: View {
                     .background(Capsule().fill(Theme.pill))
             }
             .buttonStyle(.plain)
-            .padding(.top, 26)
+            .padding(.top, 20)
         }
-        .padding(.top, 30)
+        .padding(.top, 130)
     }
 }
 
@@ -89,13 +89,13 @@ struct PromoDeck: View {
          "PromoArt", nil, ["565674", "2B2B4A"]),
         ("Get up to 65% off Stays",
          "If you book by 31/12/2026 and travel before 31/12/2026. T&Cs apply",
-         nil, "suitcase.rolling", ["86868F", "43434C"]),
+         "StaysArt", nil, ["86868F", "43434C"]),
         ("Your Premium free trial",
          "Upgrade by 14/12/2026 for 2 months of free Premium. T&Cs apply",
-         nil, "creditcard", ["6F7A63", "333A2F"]),
+         "PremiumArt", nil, ["6F7A63", "333A2F"]),
         ("Pay friends, fast",
          "Transfer money as easily as sending a text. T&Cs apply.",
-         nil, "message", ["3A3A66", "17172B"])
+         "PayFriendsArt", nil, ["3A3A66", "17172B"])
     ]
 
     var body: some View {

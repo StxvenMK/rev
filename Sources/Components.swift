@@ -44,12 +44,12 @@ struct TopBar: View {
     var onProfile: () -> Void = {}
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 11) {
             Button(action: onProfile) {
                 Circle()
                     .fill(Theme.pill)
-                    .frame(width: 40, height: 40)
-                    .overlay(Text("SA").font(.aeonik(14, .bold)))
+                    .frame(width: 46, height: 46)
+                    .overlay(Text("SA").font(.aeonik(15, .bold)))
                     .overlay(alignment: .topTrailing) {
                         Circle()
                             .fill(Color(hex: "FF5449"))
@@ -59,34 +59,34 @@ struct TopBar: View {
             }
             .buttonStyle(.plain)
 
-            HStack(spacing: 8) {
-                AssetIcon(name: "icn_24_search", size: 18)
+            HStack(spacing: 9) {
+                AssetIcon(name: "icn_24_search", size: 21)
                     .foregroundStyle(Theme.secondaryText)
                 Text("Search")
                     .foregroundStyle(Theme.secondaryText)
                 Spacer()
             }
-            .font(.aeonik(15))
-            .padding(.horizontal, 14)
-            .frame(height: 40)
+            .font(.aeonik(16))
+            .padding(.horizontal, 15)
+            .frame(height: 48)
             .background(Capsule().fill(Theme.pill))
             .overlay(Capsule().stroke(Color.white.opacity(0.06), lineWidth: 1))
 
             Button(action: onAnalytics) {
-                Circle().fill(Theme.pill).frame(width: 40, height: 40)
-                    .overlay(AssetIcon(name: "icn_24_bar_chart", size: 19))
+                Circle().fill(Theme.pill).frame(width: 46, height: 46)
+                    .overlay(AssetIcon(name: "icn_24_bar_chart", size: 22))
             }
             .buttonStyle(.plain)
             Button(action: onWallet) {
-                Circle().fill(Theme.pill).frame(width: 40, height: 40)
-                    .overlay(AssetIcon(name: "icn_24_credit_card", size: 19))
+                Circle().fill(Theme.pill).frame(width: 46, height: 46)
+                    .overlay(AssetIcon(name: "icn_24_credit_card", size: 22))
             }
             .buttonStyle(.plain)
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, 16)
-        .padding(.top, 4)
-        .padding(.bottom, 8)
+        .padding(.horizontal, 14)
+        .padding(.top, 6)
+        .padding(.bottom, 10)
     }
 }
 
@@ -116,10 +116,10 @@ struct ActionButton: View {
     let label: String
 
     var body: some View {
-        VStack(spacing: 9) {
+        VStack(spacing: 8) {
             ZStack {
-                Circle().fill(Theme.pill).frame(width: 56, height: 56)
-                AssetIcon(name: icon, size: 24)
+                Circle().fill(Theme.pill).frame(width: 44, height: 44)
+                AssetIcon(name: icon, size: 36)
                     .foregroundStyle(.white)
             }
             Text(label)
