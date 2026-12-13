@@ -164,7 +164,7 @@ struct PromoCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.leading, 16)
-                .padding(.trailing, 148)
+                .padding(.trailing, 118)
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -187,7 +187,7 @@ struct PromoCard: View {
                     }
                 }
             }
-            .frame(width: 150)
+            .frame(width: 118)
             .frame(maxHeight: .infinity)
             .clipped()
         }
