@@ -68,15 +68,18 @@ struct MiniCard: View {
                 .fill(LinearGradient(colors: gradient, startPoint: .topLeading, endPoint: .bottomTrailing))
 
             if style == .revolutPay {
-                HStack(alignment: .firstTextBaseline, spacing: 2) {
-                    Text("R")
-                        .font(.aeonik(14, .black))
+                HStack(alignment: .center, spacing: 1) {
+                    Image("RevolutR")
+                        .resizable()
+                        .renderingMode(.template)
+                        .scaledToFit()
+                        .foregroundStyle(.black)
+                        .frame(height: 26)
                     Text("Pay")
-                        .font(.aeonik(9, .regular))
+                        .font(.aeonik(12, .regular))
+                        .foregroundStyle(.black)
                 }
-                .foregroundStyle(.black)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                .padding(.leading, 8)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 if style != .disposable {
                     Text("R")
@@ -141,30 +144,27 @@ struct WalletView: View {
 
                     ATMCard()
 
-                    HStack {
-                        Spacer()
-                        Button {} label: {
-                            HStack(spacing: 8) {
-                                AssetIcon(name: "icn_24_plus", size: 22)
-                                Text("Add new")
-                                    .font(.aeonik(17, .medium))
-                            }
-                            .foregroundStyle(.black)
-                            .padding(.horizontal, 24)
-                            .frame(height: 52)
-                            .background(Capsule().fill(.white))
-                        }
-                        .buttonStyle(.plain)
-                        Spacer()
-                    }
-                    .padding(.top, 16)
-
-                    Color.clear.frame(height: 20)
+                    Color.clear.frame(height: 92)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.top, 4)
             }
+
+            Button {} label: {
+                HStack(spacing: 8) {
+                    AssetIcon(name: "icn_24_plus", size: 22)
+                    Text("Add new")
+                        .font(.aeonik(17, .medium))
+                }
+                .foregroundStyle(.black)
+                .padding(.horizontal, 24)
+                .frame(height: 52)
+                .background(Capsule().fill(.white))
+            }
+            .buttonStyle(.plain)
+            .frame(maxWidth: .infinity)
+            .padding(.bottom, 12)
         }
     }
 }
