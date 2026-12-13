@@ -80,6 +80,7 @@ struct HomeView: View {
 
 struct PromoDeck: View {
     @State private var page = 0
+    @State private var drag: CGFloat = 0
 
     private let promos: [(title: String, subtitle: String, art: String?, symbol: String?, tint: [String])] = [
         ("Refer a friend, earn £80",
@@ -97,9 +98,19 @@ struct PromoDeck: View {
     ]
 
     var body: some View {
-        VStack(spacing: 12) {
-            TabView(selection: $page) {
-                ForEach(Array(promos.enumerated()), id: \.offset) { offset, promo in
+        VStack(spacing: 10) {
+            pager.frame(height: 126)
+            PageDots(count: promos.count, active: page)
+        }
+    }
+
+    private var pager: some View {
+        GeometryReader { geo in
+            let cardWidth = geo.size.width - 26
+            let step = cardWidth + 10
+
+            HStack(spacing: 10) {
+                ForEach(Array(promos.enumerated()), id: \.offset) { _, promo in
                     PromoCard(
                         title: promo.title,
                         subtitle: promo.subtitle,
@@ -107,14 +118,32 @@ struct PromoDeck: View {
                         symbol: promo.symbol,
                         symbolTint: promo.tint
                     )
-                    .padding(.horizontal, 18)
-                    .tag(offset)
+                    .frame(width: cardWidth)
                 }
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .frame(height: 134)
-
-            PageDots(count: promos.count, active: page)
+            .padding(.horizontal, 8)
+            .offset(x: -CGFloat(page) * step + drag)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture()
+                    .onChanged { value in
+                        drag = value.translation.width * 0.62
+                    }
+                    .onEnded { value in
+                        let threshold = step * 0.18
+                        var target = page
+                        if value.translation.width < -threshold, page < promos.count - 1 {
+                            target += 1
+                        } else if value.translation.width > threshold, page > 0 {
+                            target -= 1
+                        }
+                        withAnimation(.spring(response: 0.34, dampingFraction: 0.86)) {
+                            page = target
+                            drag = 0
+                        }
+                    }
+            )
         }
     }
 }
