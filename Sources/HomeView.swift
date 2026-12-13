@@ -20,7 +20,7 @@ struct HomeView: View {
                     VStack(spacing: 18) {
                         balanceSection
                         ActionRow()
-                            .padding(.top, 18)
+                            .padding(.top, 42)
                         PromoDeck()
                         TransactionCard(transactions: transactions) {
                             overlay = .transactions

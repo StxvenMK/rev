@@ -119,7 +119,7 @@ struct ActionButton: View {
         VStack(spacing: 8) {
             ZStack {
                 Circle().fill(Theme.pill).frame(width: 44, height: 44)
-                AssetIcon(name: icon, size: 36)
+                AssetIcon(name: icon, size: 26)
                     .foregroundStyle(.white)
             }
             Text(label)
