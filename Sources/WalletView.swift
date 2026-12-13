@@ -106,7 +106,7 @@ struct MiniCard: View {
                             .renderingMode(.template)
                             .scaledToFit()
                             .foregroundStyle(style == .lime ? Color.black : Color.white)
-                            .frame(width: 18)
+                            .frame(width: 20)
                     }
                 }
                 .padding(.trailing, 5)
