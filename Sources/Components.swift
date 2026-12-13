@@ -136,7 +136,7 @@ struct ActionRow: View {
     var body: some View {
         HStack(spacing: 8) {
             ActionButton(icon: "icn_24_plus", label: "Add money")
-            ActionButton(icon: "icn_24_arrow_exchange", label: "Move")
+            ActionButton(icon: "icn_24_arrow_shuffle", label: "Move")
             ActionButton(icon: "icn_24_bank", label: "Details")
             ActionButton(icon: "icn_24_more_ios", label: "More")
         }
@@ -332,7 +332,7 @@ enum Tab: String, CaseIterable {
         switch self {
         case .home: return "icn_24_home"
         case .invest: return "icn_24_invest"
-        case .payments: return "icn_24_arrow_exchange"
+        case .payments: return "icn_24_arrow_exchange_round"
         case .crypto: return "icn_24_bitcoin"
         case .revPoints: return "icn_24_revpoints"
         }
