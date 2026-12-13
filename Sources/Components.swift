@@ -116,10 +116,10 @@ struct ActionButton: View {
     let label: String
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 9) {
             ZStack {
-                Circle().fill(Theme.pill).frame(width: 46, height: 46)
-                AssetIcon(name: icon, size: 20)
+                Circle().fill(Theme.pill).frame(width: 56, height: 56)
+                AssetIcon(name: icon, size: 24)
                     .foregroundStyle(.white)
             }
             Text(label)

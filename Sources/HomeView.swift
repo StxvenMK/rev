@@ -50,17 +50,18 @@ struct HomeView: View {
         VStack(spacing: 12) {
             Text("\(account.name) · \(account.currency)")
                 .font(.aeonik(15))
-                .foregroundStyle(Theme.secondaryText)
+                .foregroundStyle(Color.white.opacity(0.80))
 
             BalanceText(amount: account.balance)
 
             HStack(spacing: 6) {
                 Image(systemName: "building.columns")
                     .font(.system(size: 13))
-                    .foregroundStyle(Theme.secondaryText)
+                    .foregroundStyle(Color.white.opacity(0.94))
                 Text(account.iban)
-                    .font(.aeonik(14))
-                    .foregroundStyle(Theme.secondaryText)
+                    .font(.aeonik(15, .medium))
+                    .tracking(-0.3)
+                    .foregroundStyle(Color.white.opacity(0.94))
             }
 
             Button { overlay = .wallet } label: {
