@@ -22,6 +22,7 @@ struct HomeView: View {
                         ActionRow()
                             .padding(.top, 16)
                         PromoDeck()
+                        UpcomingPaymentsCard(payments: MockData.upcomingPayments)
                         TransactionCard(transactions: transactions) {
                             overlay = .transactions
                         }

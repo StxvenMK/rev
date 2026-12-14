@@ -18,6 +18,13 @@ struct Transaction: Identifiable {
     let badgeColor: Color
 }
 
+struct UpcomingPayment: Identifiable {
+    let id = UUID()
+    let name: String
+    let date: String
+    let amount: String
+}
+
 enum MockData {
     // ===== THE FAKE MONEY — change this number to whatever you want =====
     static let balance: Double = 102988.50
@@ -51,6 +58,11 @@ enum MockData {
         .init(name: "Miles Lovell-Allen", initials: "ML", subtitle: "7 Sep",
               amount: "-£20.00", avatarColor: Color(hex: "2E2E3A"),
               badge: nil, badgeColor: .clear),
+    ]
+
+    static let upcomingPayments: [UpcomingPayment] = [
+        .init(name: "Temu", date: "15 Dec", amount: "£18.14"),
+        .init(name: "Temu", date: "16 Dec", amount: "£18.14"),
     ]
 }
 

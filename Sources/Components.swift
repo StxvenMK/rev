@@ -323,6 +323,56 @@ struct TransactionCard: View {
     }
 }
 
+struct UpcomingPaymentsCard: View {
+    let payments: [UpcomingPayment]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text("\(payments.count) upcoming payments")
+                    .font(.aeonik(15, .bold))
+                    .foregroundStyle(.white)
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 16)
+            .padding(.bottom, 6)
+
+            ForEach(payments) { payment in
+                HStack(spacing: 14) {
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                        .fill(Color(hex: "FB7701"))
+                        .frame(width: 40, height: 40)
+                        .overlay(
+                            Text("T")
+                                .font(.aeonik(20, .black))
+                                .foregroundStyle(.white)
+                        )
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(payment.name)
+                            .font(.aeonik(16, .bold))
+                            .foregroundStyle(.white)
+                        Text(payment.date)
+                            .font(.aeonik(13))
+                            .foregroundStyle(Theme.secondaryText)
+                    }
+
+                    Spacer(minLength: 8)
+
+                    Text(payment.amount)
+                        .font(.aeonik(16, .bold))
+                        .foregroundStyle(.white)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+            }
+        }
+        .padding(.bottom, 8)
+        .cardStyle()
+    }
+}
+
 enum Tab: String, CaseIterable {
     case home = "Home"
     case invest = "Invest"
