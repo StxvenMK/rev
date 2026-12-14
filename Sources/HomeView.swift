@@ -20,7 +20,7 @@ struct HomeView: View {
                     VStack(spacing: 18) {
                         balanceSection
                         ActionRow()
-                            .padding(.top, 42)
+                            .padding(.top, 16)
                         PromoDeck()
                         TransactionCard(transactions: transactions) {
                             overlay = .transactions
@@ -66,14 +66,14 @@ struct HomeView: View {
 
             Button { overlay = .wallet } label: {
                 Text("Accounts")
-                    .font(.aeonik(15, .bold))
+                    .font(.aeonik(15))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 9)
                     .background(Capsule().fill(Theme.pill))
             }
             .buttonStyle(.plain)
-            .padding(.top, 42)
+            .padding(.top, 30)
         }
         .padding(.top, 130)
     }

@@ -118,8 +118,8 @@ struct ActionButton: View {
     var body: some View {
         VStack(spacing: 8) {
             ZStack {
-                Circle().fill(Theme.pill).frame(width: 48, height: 48)
-                AssetIcon(name: icon, size: 26)
+                Circle().fill(Theme.pill).frame(width: 52, height: 52)
+                AssetIcon(name: icon, size: 27)
                     .foregroundStyle(.white)
             }
             Text(label)
@@ -188,13 +188,12 @@ struct PromoCard: View {
                     }
                 }
             }
-            .frame(width: 118)
-            .frame(maxHeight: .infinity)
+            .frame(width: 118, height: 118)
             .clipped()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: 118)
-        .cardStyle()
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Theme.pill))
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(alignment: .topTrailing) {
             if closeOverlay {
