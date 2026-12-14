@@ -49,7 +49,7 @@ struct HomeView: View {
     private var balanceSection: some View {
         VStack(spacing: 4) {
             Text("\(account.name) · \(account.currency)")
-                .font(.aeonik(15))
+                .font(.aeonik(14))
                 .foregroundStyle(.white)
 
             BalanceText(amount: account.balance)
@@ -59,8 +59,8 @@ struct HomeView: View {
                     .font(.system(size: 14))
                     .foregroundStyle(.white)
                 Text(account.iban)
-                    .font(.aeonik(15, .medium))
-                    .tracking(-0.3)
+                    .font(.aeonik(14))
+                    .tracking(0)
                     .foregroundStyle(.white)
             }
 
@@ -73,7 +73,7 @@ struct HomeView: View {
                     .background(Capsule().fill(Theme.pill))
             }
             .buttonStyle(.plain)
-            .padding(.top, 20)
+            .padding(.top, 42)
         }
         .padding(.top, 130)
     }
@@ -117,7 +117,8 @@ struct PromoDeck: View {
                         subtitle: promo.subtitle,
                         art: promo.art,
                         symbol: promo.symbol,
-                        symbolTint: promo.tint
+                        symbolTint: promo.tint,
+                        closeOverlay: promo.art == "PromoArt"
                     )
                     .frame(width: cardWidth)
                 }

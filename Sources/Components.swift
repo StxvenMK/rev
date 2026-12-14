@@ -61,9 +61,9 @@ struct TopBar: View {
 
             HStack(spacing: 9) {
                 AssetIcon(name: "icn_24_search", size: 21)
-                    .foregroundStyle(Theme.secondaryText)
+                    .foregroundStyle(.white)
                 Text("Search")
-                    .foregroundStyle(Theme.secondaryText)
+                    .foregroundStyle(.white)
                 Spacer()
             }
             .font(.aeonik(16))
@@ -79,7 +79,7 @@ struct TopBar: View {
             .buttonStyle(.plain)
             Button(action: onWallet) {
                 Circle().fill(Theme.pill).frame(width: 46, height: 46)
-                    .overlay(AssetIcon(name: "icn_24_credit_card", size: 22))
+                    .overlay(AssetIcon(name: "icn_24_card", size: 22))
             }
             .buttonStyle(.plain)
         }
@@ -101,7 +101,7 @@ struct BalanceText: View {
             Text("£\(groupedPounds(pounds))")
                 .font(.aeonik(40, .black))
             Text(".")
-                .font(.aeonik(40, .black))
+                .font(.aeonik(24, .black))
             Text(String(format: "%02d", pence))
                 .font(.aeonik(24, .black))
         }
@@ -118,7 +118,7 @@ struct ActionButton: View {
     var body: some View {
         VStack(spacing: 8) {
             ZStack {
-                Circle().fill(Theme.pill).frame(width: 44, height: 44)
+                Circle().fill(Theme.pill).frame(width: 48, height: 48)
                 AssetIcon(name: icon, size: 26)
                     .foregroundStyle(.white)
             }
@@ -149,6 +149,7 @@ struct PromoCard: View {
     var art: String? = "PromoArt"
     var symbol: String? = nil
     var symbolTint: [String] = ["565674", "2B2B4A"]
+    var closeOverlay = false
 
     var body: some View {
         ZStack(alignment: .trailing) {
@@ -196,10 +197,12 @@ struct PromoCard: View {
         .cardStyle()
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(alignment: .topTrailing) {
-            Image(systemName: "xmark")
-                .font(.system(size: 12, weight: .bold))
-                .foregroundStyle(Theme.secondaryText)
-                .padding(12)
+            if closeOverlay {
+                Image(systemName: "xmark")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Color.white.opacity(0.6))
+                    .padding(12)
+            }
         }
     }
 }
@@ -240,7 +243,7 @@ struct PageDots: View {
         HStack(spacing: 6) {
             ForEach(0..<count, id: \.self) { index in
                 Circle()
-                    .fill(index == active ? Color.white.opacity(0.9) : Color.white.opacity(0.25))
+                    .fill(index == active ? Color.white.opacity(0.55) : Color.white.opacity(0.25))
                     .frame(width: 6, height: 6)
             }
         }
