@@ -74,9 +74,9 @@ struct HomeView: View {
                     .background(Capsule().fill(Theme.pill))
             }
             .buttonStyle(.plain)
-            .padding(.top, 80)
+            .padding(.top, 92)
         }
-        .padding(.top, 80)
+        .padding(.top, 68)
     }
 }
 
