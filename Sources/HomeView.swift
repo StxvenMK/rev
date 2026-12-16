@@ -22,7 +22,6 @@ struct HomeView: View {
                         ActionRow()
                             .padding(.top, 16)
                         PromoDeck()
-                        UpcomingPaymentsCard(payments: MockData.upcomingPayments)
                         TransactionCard(transactions: transactions) {
                             overlay = .transactions
                         }
@@ -69,8 +68,8 @@ struct HomeView: View {
                 Text("Accounts")
                     .font(.aeonik(15))
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 9)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
                     .background(Capsule().fill(Theme.pill))
             }
             .buttonStyle(.plain)

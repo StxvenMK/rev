@@ -118,12 +118,12 @@ struct ActionButton: View {
     var body: some View {
         VStack(spacing: 8) {
             ZStack {
-                Circle().fill(Theme.pill).frame(width: 52, height: 52)
-                AssetIcon(name: icon, size: 27)
+                Circle().fill(Theme.pill).frame(width: 56, height: 56)
+                AssetIcon(name: icon, size: 28)
                     .foregroundStyle(.white)
             }
             Text(label)
-                .font(.aeonik(13))
+                .font(.aeonik(15))
                 .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -188,7 +188,7 @@ struct PromoCard: View {
                     }
                 }
             }
-            .frame(width: 118, height: 118)
+            .frame(width: art == "PromoArt" ? 118 : 159, height: 118)
             .clipped()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -319,7 +319,7 @@ struct TransactionCard: View {
             }
         }
         .padding(.vertical, 4)
-        .cardStyle()
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Theme.pill))
     }
 }
 
